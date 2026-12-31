@@ -1,5 +1,5 @@
-/** Finds hand, body and face points in each picture. Everything runs in this browser. */
-import { FaceLandmarker, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
+/** Finds hand and body points in each picture. Everything runs in this browser. */
+import { HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { Frame } from "./points.ts";
 import { toFrame } from "./points.ts";
 
@@ -17,21 +17,19 @@ async function open(delegate: "GPU" | "CPU"): Promise<Finder> {
 	});
 	const hands = await HandLandmarker.createFromOptions(ENGINE, { ...options("hand"), numHands: 2 });
 	const body = await PoseLandmarker.createFromOptions(ENGINE, options("pose"));
-	const face = await FaceLandmarker.createFromOptions(ENGINE, options("face"));
 	return (video, time) => {
 		const hand = hands.detectForVideo(video, time);
 		return toFrame({
 			hands: hand.landmarks,
 			labels: hand.handedness.map((one) => one[0]?.categoryName ?? ""),
 			body: body.detectForVideo(video, time).landmarks[0],
-			face: face.detectForVideo(video, time).faceLandmarks[0],
 		});
 	};
 }
 
 let finder: Promise<Finder> | undefined;
 
-/** Loads the three models once, and keeps them for the next start. */
+/** Loads the two models once, and keeps them for the next start. */
 export function openFinder(): Promise<Finder> {
 	finder ??= open("GPU").catch(() => open("CPU"));
 	finder.catch(() => {

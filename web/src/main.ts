@@ -1,3 +1,4 @@
+import "@fontsource-variable/gabarito";
 import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
 import type { Answer, Info } from "./model.ts";
@@ -5,6 +6,7 @@ import { openModel, useLocalEngine } from "./model.ts";
 import { normalise } from "./normalise.ts";
 import type { Frame } from "./points.ts";
 import { HANDS } from "./points.ts";
+import { openSigner } from "./replay.ts";
 import { Segmenter } from "./segment.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -25,10 +27,27 @@ async function loadInfo(): Promise<Info> {
 }
 const info = loadInfo();
 void info.then(({ words }) => {
+	const buttons = words.map((one) =>
+		Object.assign(document.createElement("button"), { type: "button", textContent: one }),
+	);
 	$("words").replaceChildren(
-		...words.map((one) => Object.assign(document.createElement("li"), { textContent: one })),
+		...buttons.map((button) => {
+			const item = document.createElement("li");
+			item.append(button);
+			return item;
+		}),
 	);
 	$("count").textContent = String(words.length);
+	const signer = openSigner($<HTMLCanvasElement>("signer"), words, (index) => {
+		$("playing").textContent = words[index] ?? "";
+		for (const [i, button] of buttons.entries())
+			button.setAttribute("aria-pressed", String(i === index));
+	});
+	for (const [i, button] of buttons.entries())
+		button.addEventListener("click", () => {
+			void signer.play(i);
+			$("hero").scrollIntoView();
+		});
 });
 
 function draw(frame: Frame) {

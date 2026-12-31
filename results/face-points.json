@@ -1,0 +1,14 @@
+{
+ "videos": 958,
+ "face_points_seen_in_training": 2e-05,
+ "without_face_points": {
+  "right": 1.0,
+  "shown": 1.0,
+  "right_when_shown": 1.0
+ },
+ "with_face_points": {
+  "right": 0.222,
+  "shown": 0.637,
+  "right_when_shown": 0.226
+ }
+}

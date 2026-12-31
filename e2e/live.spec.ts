@@ -39,6 +39,13 @@ test("the page is not allowed to contact other sites", async ({ page }) => {
 	expect(result).toBe("blocked");
 });
 
+test("the page may load its own fonts", async ({ page }) => {
+	await page.goto("/");
+	const isLoaded = () =>
+		page.evaluate(() => [...document.fonts].some((font) => font.status === "loaded"));
+	await expect.poll(isLoaded, { timeout: 15_000 }).toBe(true);
+});
+
 test("explains what to do without a camera", async ({ browser, baseURL }) => {
 	const context = await browser.newContext({ permissions: [] });
 	const page = await context.newPage();

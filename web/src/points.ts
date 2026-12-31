@@ -15,7 +15,6 @@ export type Found = {
 	hands: Mark[][];
 	labels: string[];
 	body: Mark[] | undefined;
-	face: Mark[] | undefined;
 };
 /** x, y for each point, and whether it was seen. */
 export type Frame = { xy: Float64Array; seen: Uint8Array };
@@ -43,7 +42,11 @@ export function handSlots(
 	return [];
 }
 
-export function toFrame({ hands, labels, body, face }: Found): Frame {
+/**
+ * The places for face points stay empty. The training videos are filmed from too far away for the face finder, so the
+ * model has never seen a face, and gets most signs wrong when it is given one (results/face-points.json).
+ */
+export function toFrame({ hands, labels, body }: Found): Frame {
 	const frame: Frame = { xy: new Float64Array(POINTS * 2), seen: new Uint8Array(POINTS) };
 	const put = (at: number, marks: Mark[], keep: number[]) => {
 		for (const [n, k] of keep.entries()) {
@@ -66,7 +69,6 @@ export function toFrame({ hands, labels, body, face }: Found): Frame {
 		if (slot !== null && hand) put(slot * 21, hand, all);
 	}
 	if (body) put(HANDS, body, BODY);
-	if (face) put(HANDS + BODY.length, face, FACE);
 	return frame;
 }
 
