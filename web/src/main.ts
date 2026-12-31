@@ -3,6 +3,7 @@ import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
 import type { Answer, Info } from "./model.ts";
 import { openModel, useLocalEngine } from "./model.ts";
+import { startMotion } from "./motion.ts";
 import { normalise } from "./normalise.ts";
 import type { Frame } from "./points.ts";
 import { HANDS } from "./points.ts";
@@ -19,6 +20,7 @@ const LINKS = [
 	0, 1, 2, 3, 4, 0, 5, 6, 7, 8, 5, 9, 10, 11, 12, 9, 13, 14, 15, 16, 13, 17, 18, 19, 20, 17, 0,
 ];
 
+startMotion();
 let stop: (() => void) | undefined;
 let run = 0;
 
@@ -59,7 +61,14 @@ void info.then(({ words }) => {
 function showWord(name: string) {
 	const box = $("playing");
 	const lines = name.split(" ").map((part) => {
-		const line = Object.assign(document.createElement("span"), { textContent: part });
+		const line = document.createElement("span");
+		line.append(
+			...[...part].map((letter, i) => {
+				const box = Object.assign(document.createElement("b"), { textContent: letter });
+				box.style.setProperty("--i", String(i));
+				return box;
+			}),
+		);
 		return line;
 	});
 	box.replaceChildren(...lines);
@@ -71,9 +80,11 @@ function fitWord() {
 	const lines = [...box.children] as HTMLElement[];
 	if (lines.length === 0) return;
 	box.style.fontSize = "100px";
+	box.classList.add("measured"); // letters that are still growing would look too narrow
 	const widest = Math.max(...lines.map((line) => line.offsetWidth));
 	const { clientWidth: width, clientHeight: height } = $("hero");
-	box.style.fontSize = `${Math.min((width * 0.95 * 100) / widest, (height * 0.62) / lines.length)}px`;
+	box.style.fontSize = `${Math.min((width * 0.9 * 100) / widest, (height * 0.62) / lines.length)}px`;
+	box.classList.remove("measured");
 }
 addEventListener("resize", fitWord);
 void document.fonts.ready.then(fitWord);

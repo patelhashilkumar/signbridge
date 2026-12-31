@@ -11,7 +11,7 @@
 <a href="https://github.com/patelhashilkumar/signbridge/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/signbridge/actions/workflows/ci-deploy.yml/badge.svg"></a>
 <img alt="model: 2.8 MB transformer" src="https://img.shields.io/badge/model-2.8%20MB%20transformer-5b2be0">
 <img alt="privacy: video stays on the device" src="https://img.shields.io/badge/privacy-video%20stays%20on%20the%20device-5b2be0">
-<img alt="tests: 15 + 15" src="https://img.shields.io/badge/tests-15%20%2B%2015-5b2be0">
+<img alt="tests: 15 + 16" src="https://img.shields.io/badge/tests-15%20%2B%2016-5b2be0">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
@@ -109,7 +109,7 @@ The cleaned points are in this repository, so training needs no download. The ot
 
 ## Credits
 
-Data: [INCLUDE](https://zenodo.org/records/4010759) by Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar and Mitesh Khapra (AI4Bharat, 2020), CC BY 4.0. The points in `data/clean.npz` are made from their videos. Points: Google [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Code: MIT. Font: Unbounded by NaN and Studio Koto (OFL). The pearl hands are drawn live by a small shader in [`web/src/replay.ts`](web/src/replay.ts).
+Data: [INCLUDE](https://zenodo.org/records/4010759) by Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar and Mitesh Khapra (AI4Bharat, 2020), CC BY 4.0. The points in `data/clean.npz` are made from their videos. Points: Google [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Code: MIT. Font: Unbounded by NaN and Studio Koto (OFL). The pearl hands are drawn live by a small shader in [`web/src/replay.ts`](web/src/replay.ts). Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 

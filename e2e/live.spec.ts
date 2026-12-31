@@ -68,3 +68,44 @@ test("the security rules block nothing that the page needs", async ({ page }) =>
 	await page.waitForTimeout(2000);
 	expect(blocked).toEqual([]);
 });
+
+test("every heading can be read after scrolling to it, and nothing breaks on the way", async ({
+	page,
+}) => {
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	await page.goto("/");
+	const headings = page.locator("main h2:visible");
+	for (let i = 0; i < (await headings.count()); i += 1) {
+		const heading = headings.nth(i);
+		await heading.evaluate((box) => box.scrollIntoView({ block: "center", behavior: "instant" }));
+		const faintest = () =>
+			heading.evaluate((box) => {
+				let least = 1;
+				for (const part of [box, ...box.querySelectorAll("*")]) {
+					const { opacity, scale, transform } = getComputedStyle(part);
+					least = Math.min(least, Number(opacity));
+					// A word that stands below its clipped box cannot be read either.
+					const [inner, outer] = [
+						part.getBoundingClientRect(),
+						part.parentElement?.getBoundingClientRect(),
+					];
+					if (part.closest(".word") && outer && inner.top > outer.bottom - 4) least = 0;
+					if (scale === "0" || transform.startsWith("matrix(0, 0, 0, 0")) least = 0;
+				}
+				return least;
+			});
+		await expect.poll(faintest, { timeout: 6000 }).toBeGreaterThan(0.95);
+	}
+	expect(errors).toEqual([]);
+});
+
+test("the giant word fits on a small phone", async ({ page }) => {
+	await page.goto("/");
+	const word = page.locator("#playing span").first();
+	await expect(word).toBeVisible({ timeout: 15_000 });
+	await page.waitForTimeout(1500);
+	const box = await word.boundingBox();
+	expect(box?.x).toBeGreaterThanOrEqual(0);
+	expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(362);
+});

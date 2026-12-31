@@ -16,8 +16,12 @@
 * {
 	box-sizing: border-box;
 }
-html {
-	scroll-behavior: smooth;
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+.piece {
+	white-space: pre;
 }
 body {
 	margin: 0;
@@ -87,12 +91,21 @@ a {
 }
 #playing span {
 	padding-right: 0.075em;
-	animation: say 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+}
+#playing b {
+	display: inline-block;
+	font: inherit;
+	animation: say 0.7s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+	animation-delay: calc(var(--i) * 45ms);
+}
+#playing.measured b {
+	animation: none;
 }
 @keyframes say {
 	from {
 		opacity: 0;
-		transform: translateY(0.18em) scale(0.96);
+		font-variation-settings: "wght" 200;
+		transform: translateY(0.35em) rotate(6deg);
 	}
 }
 #signer {
@@ -288,7 +301,23 @@ h1 {
 /* the words, as one long run of type */
 .know {
 	padding: clamp(4rem, 9vw, 9rem) var(--pad);
+	position: relative;
+	overflow: clip;
+	isolation: isolate;
 	background: var(--shell);
+}
+.drop {
+	position: absolute;
+	z-index: -1;
+	left: -14rem;
+	top: -14rem;
+	width: 28rem;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #fff, #ffd0ea 30%, #c9b4ff 60%, #a6dcff);
+	filter: blur(26px);
+	opacity: 0.9;
+	transform: translate(74vw, 9rem);
 }
 .know h2,
 .scores h2 {
@@ -318,7 +347,6 @@ h1 {
 		sans-serif;
 	letter-spacing: -0.05em;
 	cursor: pointer;
-	transition: font-weight 0.3s ease-out;
 }
 #words button[aria-pressed="true"] {
 	color: var(--violet);
@@ -350,7 +378,18 @@ dl div {
 	border-top: 1px solid #ffffff2e;
 }
 dt {
-	background: linear-gradient(95deg, #ffc9b8, #ffb9e2 35%, #b9a2ff 65%, #a6e4ff);
+	background: linear-gradient(
+			95deg,
+			#ffc9b8,
+			#ffb9e2 18%,
+			#b9a2ff 34%,
+			#a6e4ff 50%,
+			#ffc9b8 66%,
+			#ffb9e2 82%,
+			#b9a2ff
+		)
+		calc(var(--shift, 0.3) * 100%) 0 / 260% 100%;
+	font-variant-numeric: tabular-nums;
 	background-clip: text;
 	color: transparent;
 	font-size: clamp(4.4rem, 13vw, 14rem);
@@ -429,9 +468,6 @@ footer p {
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	html {
-		scroll-behavior: auto;
-	}
 	* {
 		animation: none !important;
 		transition: none !important;
