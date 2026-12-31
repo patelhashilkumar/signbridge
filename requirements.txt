@@ -1,0 +1,7 @@
+mediapipe==0.10.32
+opencv-python==4.13.0.92
+numpy>=2,<3
+torch>=2.5
+onnx
+onnxruntime
+pytest

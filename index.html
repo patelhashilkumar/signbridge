@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignBridge: 50 Indian Sign Language words, in your browser</title>
+<meta name="description" content="Recognises 50 Indian Sign Language words with your camera. The video never leaves your device.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%230b4f4a'/><path d='M11 22V10m5 12V7m5 15V10' stroke='%23ffd23f' stroke-width='3.4' stroke-linecap='round'/></svg>">
+</head>
+<body>
+<main>
+	<header>
+		<h1>Show a sign. Get the word.</h1>
+		<p><b id="count">50</b> words of Indian Sign Language, one at a time. This is word recognition, not translation: the language has its own grammar.</p>
+	</header>
+	<section class="stage" aria-label="Camera">
+		<div class="picture">
+			<video id="video" playsinline muted></video>
+			<canvas id="drawing"></canvas>
+			<div class="promise"><b>Your video stays on this device.</b> The page is not able to send it anywhere.</div>
+		</div>
+		<div class="result">
+			<p id="word" aria-live="assertive">&nbsp;</p>
+			<ol id="top" aria-label="Closest words"></ol>
+			<label class="switch"><input type="checkbox" id="points"> Show only the points, not the picture</label>
+			<button id="start">Start the camera</button>
+			<p id="state" role="status">Sit so that your head, shoulders and hands are in view.</p>
+			<p id="speed"></p>
+		</div>
+	</section>
+	<section><h2>Words so far</h2><ul id="history" class="chips"></ul></section>
+	<section><h2>The words it knows</h2><ul id="words" class="chips"></ul>
+	<p class="soft">Any other sign should give “Not sure”, but about half the time it shows a wrong word instead. The signs were learned from a small group of people, so it works less well for others. The scores are in the <a href="https://github.com/patelhashilkumar/signbridge#results">results</a>.</p></section>
+	<footer>
+		<p>Learned from <a href="https://zenodo.org/records/4010759">INCLUDE</a> by AI4Bharat (Sridhar and others, 2020), CC BY 4.0. Points found with Google MediaPipe. <a href="https://github.com/patelhashilkumar/signbridge">Source code</a></p>
+	</footer>
+</main>
+<script type="module" src="/web/src/main.ts"></script>
+</body>
+</html>

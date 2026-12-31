@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+
+test("finds a camera, starts the models and sends nothing out", async ({ page, baseURL }) => {
+	const sent: string[] = [];
+	page.on("request", (request) => {
+		const url = new URL(request.url());
+		const isOwn =
+			url.origin === new URL(baseURL ?? "").origin || ["blob:", "data:"].includes(url.protocol);
+		if (!isOwn || request.method() !== "GET" || request.postData() !== null)
+			sent.push(`${request.method()} ${request.url()}`);
+	});
+	page.on("websocket", (socket) => sent.push(`socket ${socket.url()}`));
+	await page.goto("/");
+	await expect(page.getByText("Your video stays on this device.")).toBeVisible();
+	await expect(page.locator("#words li")).toHaveCount(50);
+	await page.getByRole("button", { name: "Start the camera" }).click();
+	await expect(page.locator("#speed")).toContainText("pictures a second", { timeout: 90_000 });
+	const after: string[] = [];
+	page.on("request", (request) => after.push(request.url()));
+	await page.waitForTimeout(3000);
+	expect(sent).toEqual([]);
+	expect(after).toEqual([]); // once it runs, it does not even load anything
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+	);
+	expect(overflow).toBe(0);
+	await page.getByRole("button", { name: "Stop" }).click();
+	await expect(page.getByRole("status")).toContainText("Camera off");
+});
+
+test("the page is not allowed to contact other sites", async ({ page }) => {
+	await page.goto("/");
+	const result = await page.evaluate(() =>
+		fetch("https://example.com/", { method: "POST", body: "x", mode: "no-cors" }).then(
+			() => "sent",
+			() => "blocked",
+		),
+	);
+	expect(result).toBe("blocked");
+});
+
+test("explains what to do without a camera", async ({ browser, baseURL }) => {
+	const context = await browser.newContext({ permissions: [] });
+	const page = await context.newPage();
+	await page.addInitScript(() => {
+		navigator.mediaDevices.getUserMedia = () =>
+			Promise.reject(new DOMException("no", "NotAllowedError"));
+	});
+	await page.goto(baseURL ?? "/");
+	await page.getByRole("button", { name: "Start the camera" }).click();
+	await expect(page.getByRole("status")).toContainText("Allow it");
+	await context.close();
+});

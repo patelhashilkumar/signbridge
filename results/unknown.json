@@ -1,0 +1,6 @@
+{
+ "threshold": 0.59,
+ "unknown_signs": 192,
+ "unknown_shown_as_a_word": 0.536,
+ "known_shown_as_a_word": 0.979
+}

@@ -1,0 +1,210 @@
+{
+ "words": 50,
+ "seeds": 3,
+ "epochs": 100,
+ "scores": {
+  "standard/gru": {
+   "tested": 192,
+   "accuracy": 0.908,
+   "spread": 0.0107,
+   "each_seed": [
+    0.8958,
+    0.9219,
+    0.9062
+   ],
+   "most_confused": [
+    {
+     "sign": "Boy",
+     "taken_for": "Girl",
+     "times": 9
+    },
+    {
+     "sign": "Good Morning",
+     "taken_for": "Good",
+     "times": 6
+    },
+    {
+     "sign": "Cell phone",
+     "taken_for": "Black",
+     "times": 4
+    },
+    {
+     "sign": "Short",
+     "taken_for": "Small little",
+     "times": 3
+    },
+    {
+     "sign": "Dog",
+     "taken_for": "New",
+     "times": 3
+    },
+    {
+     "sign": "Year",
+     "taken_for": "Shoes",
+     "times": 3
+    },
+    {
+     "sign": "Fall",
+     "taken_for": "Hat",
+     "times": 3
+    },
+    {
+     "sign": "Red",
+     "taken_for": "You (plural)",
+     "times": 2
+    }
+   ]
+  },
+  "standard/transformer": {
+   "tested": 192,
+   "accuracy": 0.9826,
+   "spread": 0.0025,
+   "each_seed": [
+    0.9844,
+    0.9844,
+    0.9792
+   ],
+   "most_confused": [
+    {
+     "sign": "Year",
+     "taken_for": "Paint",
+     "times": 3
+    },
+    {
+     "sign": "Boy",
+     "taken_for": "Girl",
+     "times": 2
+    },
+    {
+     "sign": "Hat",
+     "taken_for": "Fall",
+     "times": 1
+    },
+    {
+     "sign": "Girl",
+     "taken_for": "Boy",
+     "times": 1
+    },
+    {
+     "sign": "Year",
+     "taken_for": "Monday",
+     "times": 1
+    },
+    {
+     "sign": "Hat",
+     "taken_for": "Boy",
+     "times": 1
+    },
+    {
+     "sign": "Fall",
+     "taken_for": "It",
+     "times": 1
+    }
+   ]
+  },
+  "new_sessions/gru": {
+   "tested": 958,
+   "accuracy": 0.7178,
+   "spread": 0.0021,
+   "each_seed": [
+    0.7203,
+    0.7182,
+    0.715
+   ],
+   "most_confused": [
+    {
+     "sign": "Good Morning",
+     "taken_for": "Good",
+     "times": 49
+    },
+    {
+     "sign": "Good",
+     "taken_for": "Good Morning",
+     "times": 40
+    },
+    {
+     "sign": "Girl",
+     "taken_for": "Boy",
+     "times": 20
+    },
+    {
+     "sign": "Quiet",
+     "taken_for": "White",
+     "times": 19
+    },
+    {
+     "sign": "Store or Shop",
+     "taken_for": "Happy",
+     "times": 18
+    },
+    {
+     "sign": "Cell phone",
+     "taken_for": "Hello",
+     "times": 16
+    },
+    {
+     "sign": "Fan",
+     "taken_for": "Hat",
+     "times": 15
+    },
+    {
+     "sign": "Cell phone",
+     "taken_for": "Black",
+     "times": 15
+    }
+   ]
+  },
+  "new_sessions/transformer": {
+   "tested": 958,
+   "accuracy": 0.8431,
+   "spread": 0.011,
+   "each_seed": [
+    0.8528,
+    0.8486,
+    0.8278
+   ],
+   "most_confused": [
+    {
+     "sign": "White",
+     "taken_for": "I",
+     "times": 17
+    },
+    {
+     "sign": "Good Morning",
+     "taken_for": "Good",
+     "times": 15
+    },
+    {
+     "sign": "Fall",
+     "taken_for": "Hat",
+     "times": 12
+    },
+    {
+     "sign": "Fall",
+     "taken_for": "You (plural)",
+     "times": 12
+    },
+    {
+     "sign": "Girl",
+     "taken_for": "Boy",
+     "times": 11
+    },
+    {
+     "sign": "Time",
+     "taken_for": "Father",
+     "times": 11
+    },
+    {
+     "sign": "Cell phone",
+     "taken_for": "Black",
+     "times": 10
+    },
+    {
+     "sign": "Long",
+     "taken_for": "Time",
+     "times": 9
+    }
+   ]
+  }
+ }
+}
