@@ -1,4 +1,4 @@
-import "@fontsource-variable/gabarito";
+import "@fontsource-variable/unbounded";
 import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
 import type { Answer, Info } from "./model.ts";
@@ -38,17 +38,45 @@ void info.then(({ words }) => {
 		}),
 	);
 	$("count").textContent = String(words.length);
-	const signer = openSigner($<HTMLCanvasElement>("signer"), words, (index) => {
-		$("playing").textContent = words[index] ?? "";
-		for (const [i, button] of buttons.entries())
-			button.setAttribute("aria-pressed", String(i === index));
-	});
+	const signer = openSigner(
+		$<HTMLCanvasElement>("signer"),
+		$<HTMLCanvasElement>("bust"),
+		words,
+		(index) => {
+			showWord(words[index] ?? "");
+			for (const [i, button] of buttons.entries())
+				button.setAttribute("aria-pressed", String(i === index));
+		},
+	);
 	for (const [i, button] of buttons.entries())
 		button.addEventListener("click", () => {
 			void signer.play(i);
 			$("hero").scrollIntoView();
 		});
 });
+
+/** The word behind the hands: one line for each part, as large as the screen allows. */
+function showWord(name: string) {
+	const box = $("playing");
+	const lines = name.split(" ").map((part) => {
+		const line = Object.assign(document.createElement("span"), { textContent: part });
+		return line;
+	});
+	box.replaceChildren(...lines);
+	$("signer").setAttribute("aria-label", `Two hands signing “${name}”`);
+	fitWord();
+}
+function fitWord() {
+	const box = $("playing");
+	const lines = [...box.children] as HTMLElement[];
+	if (lines.length === 0) return;
+	box.style.fontSize = "100px";
+	const widest = Math.max(...lines.map((line) => line.offsetWidth));
+	const { clientWidth: width, clientHeight: height } = $("hero");
+	box.style.fontSize = `${Math.min((width * 0.95 * 100) / widest, (height * 0.62) / lines.length)}px`;
+}
+addEventListener("resize", fitWord);
+void document.fonts.ready.then(fitWord);
 
 function draw(frame: Frame) {
 	const pen = drawing.getContext("2d");
@@ -57,7 +85,7 @@ function draw(frame: Frame) {
 	pen.clearRect(0, 0, width, height);
 	pen.lineWidth = 3;
 	pen.lineCap = "round";
-	pen.strokeStyle = "#ffd23f";
+	pen.strokeStyle = "#b9a2ff";
 	for (const hand of [0, 21]) {
 		if (!frame.seen[hand]) continue;
 		pen.beginPath();

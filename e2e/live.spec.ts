@@ -58,3 +58,13 @@ test("explains what to do without a camera", async ({ browser, baseURL }) => {
 	await expect(page.getByRole("status")).toContainText("Allow it");
 	await context.close();
 });
+
+test("the security rules block nothing that the page needs", async ({ page }) => {
+	const blocked: string[] = [];
+	page.on("console", (message) => {
+		if (/Content.Security.Policy/i.test(message.text())) blocked.push(message.text());
+	});
+	await page.goto("/");
+	await page.waitForTimeout(2000);
+	expect(blocked).toEqual([]);
+});

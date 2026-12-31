@@ -1,13 +1,17 @@
-/* Deep teal, a coral shirt and yellow hands. Yellow is kept for hands, and for the word they make. */
+/* Pearl: a pale page with the colours of a shell in it. Only the words are dark. */
 :root {
 	color-scheme: light;
-	--deep: #04534c;
-	--disc: #0f7a6d;
-	--ink: #03302c;
-	--mint: #c9f5e4;
-	--sun: #ffd23f;
-	--coral: #ff6a4d;
-	--pad: clamp(1.1rem, 4.5vw, 4.5rem);
+	--pearl: #f3eff9;
+	--ink: #20103f;
+	--soft: #5a4b78;
+	--lilac: #b9a2ff;
+	--violet: #5b2be0;
+	--pad: clamp(1.1rem, 3.6vw, 3.6rem);
+	--shell:
+		radial-gradient(60% 70% at 12% 12%, #ffd9cf, transparent),
+		radial-gradient(55% 65% at 90% 18%, #c9e9ff, transparent),
+		radial-gradient(60% 60% at 78% 92%, #ffd3ec, transparent),
+		radial-gradient(60% 70% at 18% 95%, #cdd3ff, transparent), #f3eff9;
 }
 * {
 	box-sizing: border-box;
@@ -17,10 +21,10 @@ html {
 }
 body {
 	margin: 0;
-	background: var(--deep);
-	color: var(--mint);
+	background: var(--pearl);
+	color: var(--ink);
 	font:
-		450 1.13rem/1.5 "Gabarito Variable",
+		350 1rem/1.6 "Unbounded Variable",
 		system-ui,
 		sans-serif;
 	overflow-x: clip;
@@ -31,25 +35,69 @@ p,
 ul,
 ol,
 dl,
-dd,
-figure {
+dd {
 	margin: 0;
 	padding: 0;
 }
 h1,
 h2 {
-	font-weight: 850;
-	letter-spacing: -0.035em;
-	line-height: 0.95;
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	line-height: 1.04;
 	text-wrap: balance;
 }
 a {
 	color: inherit;
-	text-underline-offset: 0.2em;
+	text-underline-offset: 0.25em;
 }
 :focus-visible {
-	outline: 3px solid var(--sun);
+	outline: 3px solid var(--violet);
 	outline-offset: 3px;
+}
+
+.hero {
+	position: relative;
+	height: max(100svh, 36rem);
+	overflow: hidden;
+	background: var(--shell);
+	isolation: isolate;
+}
+.hero canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+#bust {
+	filter: blur(5px);
+	opacity: 0.6;
+}
+#playing {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	padding-bottom: 5svh;
+	color: var(--ink);
+	font-weight: 900;
+	line-height: 0.88;
+	letter-spacing: -0.075em;
+	white-space: nowrap;
+}
+#playing span {
+	padding-right: 0.075em;
+	animation: say 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+}
+@keyframes say {
+	from {
+		opacity: 0;
+		transform: translateY(0.18em) scale(0.96);
+	}
+}
+#signer {
+	filter: drop-shadow(0 1.6rem 1.8rem #3a1c8a66);
+	pointer-events: none;
 }
 .top {
 	position: absolute;
@@ -58,60 +106,62 @@ a {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 1.1rem var(--pad);
+	padding: 1.2rem var(--pad);
 }
 .brand {
-	font-weight: 850;
-	font-size: 1.5rem;
-	letter-spacing: -0.02em;
+	font-weight: 700;
+	letter-spacing: -0.04em;
 	text-decoration: none;
 }
 .top nav {
 	display: flex;
-	gap: clamp(1rem, 2.4vw, 2rem);
-	font-weight: 600;
+	gap: clamp(1rem, 2.4vw, 2.2rem);
+	font-size: 0.9rem;
 }
 .top nav a {
+	padding: 0.6rem 0;
 	text-decoration: none;
-	padding: 0.5rem 0;
 }
 .top nav a:hover {
 	text-decoration: underline;
 }
-
-.hero {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-	min-height: 100svh;
-	overflow: hidden;
+.pitch,
+.try {
+	position: absolute;
+	bottom: clamp(1.3rem, 4.5svh, 2.8rem);
+	z-index: 3;
 }
 .pitch {
-	align-self: center;
-	padding: 6rem 0 3rem var(--pad);
+	left: var(--pad);
+	width: min(27rem, 34vw);
 }
 h1 {
-	font-size: clamp(3.3rem, min(7.6vw, 14svh), 8.2rem);
-	color: #fff;
+	font-size: clamp(1.4rem, 2.1vw, 2.2rem);
 }
-.pitch p {
-	max-width: 36ch;
-	margin: 1.5rem 0 1.9rem;
-	font-size: clamp(1.13rem, 1.4vw, 1.35rem);
-	line-height: 1.4;
+.pitch p,
+.try p {
+	margin-top: 0.7rem;
+	font-size: 0.86rem;
+	line-height: 1.55;
+}
+.try {
+	right: var(--pad);
+	text-align: right;
 }
 .button,
 #start {
 	display: inline-grid;
 	place-items: center;
-	font:
-		750 1.15rem/1 "Gabarito Variable",
-		sans-serif;
-	min-height: 3.5rem;
-	padding: 0 1.7rem;
+	min-height: 3.6rem;
+	padding: 0 1.8rem;
 	border: 0;
 	border-radius: 99px;
-	background: var(--sun);
-	color: var(--ink);
+	background: var(--ink);
+	color: #fff;
+	font:
+		550 0.98rem/1 "Unbounded Variable",
+		sans-serif;
+	letter-spacing: -0.02em;
 	text-decoration: none;
 	cursor: pointer;
 	transition: transform 0.14s ease-out;
@@ -120,66 +170,25 @@ h1 {
 #start:active {
 	transform: scale(0.97);
 }
-.signer {
-	position: relative;
-	min-height: 34rem;
-}
-.signer::before {
-	content: "";
-	position: absolute;
-	left: 50%;
-	top: 52%;
-	width: min(92%, 82svh);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: var(--disc);
-	translate: -50% -50%;
-}
-.signer canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-.signer figcaption {
-	position: absolute;
-	inset: auto 0 1.8rem;
-	text-align: center;
-	color: var(--ink);
-}
-.signer figcaption span {
-	display: inline-block;
-	background: var(--sun);
-	border-radius: 1.4rem;
-	padding: 0.1em 0.45em 0.14em;
-	font-weight: 850;
-	font-size: clamp(2.6rem, 5vw, 5.2rem);
-	letter-spacing: -0.035em;
-	line-height: 1;
-}
-.signer small {
-	display: table;
-	margin: 0.6rem auto 0;
-	padding: 0.2rem 0.9rem;
-	border-radius: 99px;
-	background: var(--ink);
-	color: var(--mint);
-	font-size: 0.95rem;
-}
 
+/* the camera */
 .stage {
-	background: var(--ink);
 	display: grid;
-	grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-	gap: 1.6rem clamp(1.4rem, 3.5vw, 3.5rem);
-	padding: clamp(2.5rem, 6vw, 6rem) var(--pad);
+	grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+	gap: 1.8rem clamp(1.4rem, 3.5vw, 3.5rem);
+	padding: clamp(3rem, 7vw, 7rem) var(--pad);
+	background: #fff;
 }
 .picture {
 	position: relative;
 	aspect-ratio: 16 / 9;
-	background: var(--deep);
-	border-radius: 2rem;
 	overflow: hidden;
+	border-radius: 2.4rem;
+	background: radial-gradient(circle at 50% 30%, #3a2470, #170a33);
+	box-shadow:
+		0 0 0 6px #fff,
+		0 0 0 7px #d9cdf7,
+		0 2.4rem 4rem -1.6rem #5b2be055;
 }
 .picture video,
 .picture canvas {
@@ -195,7 +204,7 @@ h1 {
 	inset: 0;
 	width: 100%;
 	height: 100%;
-	opacity: 0.55;
+	opacity: 0.7;
 }
 .on .seat {
 	display: none;
@@ -203,8 +212,10 @@ h1 {
 .promise {
 	position: absolute;
 	inset: auto 0 0;
-	padding: 0.8rem 1.4rem;
-	background: #03302ce8;
+	padding: 0.9rem 1.6rem;
+	background: #170a33d9;
+	color: #fff;
+	font-size: 0.88rem;
 }
 .result {
 	display: flex;
@@ -214,26 +225,25 @@ h1 {
 	min-height: 21rem;
 }
 #word {
-	font-size: clamp(2.8rem, 5vw, 5rem);
-	font-weight: 850;
-	line-height: 0.95;
-	letter-spacing: -0.035em;
-	color: var(--sun);
+	color: var(--violet);
+	font-size: clamp(2.2rem, 4.2vw, 4.4rem);
+	font-weight: 800;
+	line-height: 0.98;
+	letter-spacing: -0.06em;
 	overflow-wrap: anywhere;
 }
 #word.unsure {
-	color: var(--mint);
-	font-weight: 500;
+	color: var(--soft);
+	font-weight: 300;
 }
 #top {
-	list-style: none;
 	width: 100%;
+	list-style: none;
 }
 #top li {
-	padding: 0.3rem 0.8rem;
-	margin-bottom: 0.35rem;
-	border-radius: 0.6rem;
-	background: linear-gradient(var(--disc), var(--disc)) no-repeat left / calc(var(--p) * 100%);
+	padding: 0.4rem 0;
+	background: linear-gradient(90deg, #ffb9d9, var(--lilac)) no-repeat left bottom /
+		calc(var(--p) * 100%) 4px;
 }
 #state {
 	min-height: 3em;
@@ -244,15 +254,16 @@ h1 {
 	gap: 0.6rem;
 	align-items: center;
 	min-height: 2.75rem;
+	font-size: 0.9rem;
 }
 .switch input {
 	width: 1.3rem;
 	height: 1.3rem;
-	accent-color: var(--sun);
+	accent-color: var(--violet);
 }
 #speed {
 	min-height: 1.5em;
-	font-size: 1rem;
+	font-size: 0.88rem;
 }
 .so-far {
 	grid-column: 1 / -1;
@@ -262,135 +273,147 @@ h1 {
 	min-height: 3rem;
 }
 .so-far h2 {
-	font-size: 1.3rem;
-	letter-spacing: -0.01em;
+	font-size: 1.05rem;
 	white-space: nowrap;
 }
 #history {
-	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.3rem 1.2rem;
-	color: var(--sun);
-	font-weight: 700;
-	font-size: 1.3rem;
+	color: var(--violet);
+	font-weight: 600;
+	list-style: none;
 }
 
+/* the words, as one long run of type */
 .know {
-	background: var(--mint);
-	color: var(--ink);
-}
-.know,
-.scores {
-	padding: clamp(4rem, 9vw, 8rem) var(--pad);
+	padding: clamp(4rem, 9vw, 9rem) var(--pad);
+	background: var(--shell);
 }
 .know h2,
 .scores h2 {
-	font-size: clamp(2.8rem, 6.6vw, 6.6rem);
+	max-width: 14ch;
+	font-size: clamp(2.2rem, 5.6vw, 6rem);
+	letter-spacing: -0.06em;
 }
 .know p {
-	margin: 1rem 0 2rem;
-	font-size: 1.25rem;
+	margin: 1rem 0 2.4rem;
 }
 #words {
-	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.15rem 1.5rem;
+	gap: 0 0.55em;
 	min-height: 20rem;
 	align-content: flex-start;
+	font-size: clamp(1.35rem, 3.1vw, 3.2rem);
+	list-style: none;
 }
 #words button {
-	font:
-		750 clamp(1.5rem, 2.9vw, 2.7rem) / 1.1 "Gabarito Variable",
-		sans-serif;
-	letter-spacing: -0.03em;
-	color: var(--ink);
-	background: none;
+	padding: 0.18em 0;
 	border: 0;
-	border-radius: 0.8rem;
-	padding: 0.32em 0.3em;
-	margin-left: -0.3em;
+	background: none;
+	color: var(--ink);
+	font:
+		250 1em/1.25 "Unbounded Variable",
+		sans-serif;
+	letter-spacing: -0.05em;
 	cursor: pointer;
-	transition: background-color 0.15s ease;
+	transition: font-weight 0.3s ease-out;
 }
 #words button[aria-pressed="true"] {
-	background: var(--sun);
+	color: var(--violet);
+	font-weight: 800;
 }
 @media (hover: hover) {
 	#words button:hover {
-		background: var(--sun);
+		color: var(--violet);
 	}
 }
-.know :focus-visible,
-.scores :focus-visible {
-	outline-color: var(--ink);
-}
 .scores {
-	background: var(--coral);
-	color: var(--ink);
+	padding: clamp(4rem, 9vw, 9rem) var(--pad);
+	background: var(--ink);
+	color: #e9e0ff;
+}
+.scores h2 {
+	color: #fff;
 }
 dl {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-	gap: 2rem 3rem;
-	margin-top: 2.6rem;
+	margin-top: clamp(2.4rem, 6vw, 5rem);
+}
+dl div {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+	gap: 0.4rem 4vw;
+	align-items: center;
+	padding: 1.2rem 0;
+	border-top: 1px solid #ffffff2e;
 }
 dt {
-	font-weight: 850;
-	font-size: clamp(3.6rem, 7vw, 7rem);
-	letter-spacing: -0.05em;
-	line-height: 1;
+	background: linear-gradient(95deg, #ffc9b8, #ffb9e2 35%, #b9a2ff 65%, #a6e4ff);
+	background-clip: text;
+	color: transparent;
+	font-size: clamp(4.4rem, 13vw, 14rem);
+	font-weight: 800;
+	letter-spacing: -0.08em;
+	line-height: 0.95;
 }
 dd {
-	max-width: 34ch;
-	font-weight: 550;
+	max-width: 32rem;
 }
 footer {
-	padding: 2.8rem var(--pad) 2rem;
+	padding: 1rem var(--pad) 2.4rem;
 	background: var(--ink);
+	color: #cfc2ee;
+	font-size: 0.9rem;
 }
 footer p {
-	max-width: 72ch;
+	max-width: 60rem;
 }
 .more {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.3rem 1.4rem;
-	margin-top: 1.5rem;
-	padding-top: 1.1rem;
-	border-top: 2px solid var(--disc);
+	margin-top: 1.8rem;
 }
 .more span {
-	font-weight: 750;
+	width: 100%;
+	color: #fff;
+	font-weight: 600;
+}
+.more a {
+	padding: 0.4rem 0;
 }
 @media (max-width: 56rem) {
-	.top nav a:not(:last-child) {
-		display: none;
-	}
-	.hero,
-	.stage {
+	.stage,
+	dl div {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	.hero {
+		height: max(100svh, 46rem);
+	}
+	#playing {
+		padding-bottom: 30svh;
+	}
 	.pitch {
-		padding: 5.4rem var(--pad) 0;
+		right: var(--pad);
+		bottom: 9.6rem;
+		width: auto;
 	}
 	.pitch p {
-		margin: 1rem 0 1.3rem;
+		font-size: 0.8rem;
 	}
-	.signer {
-		min-height: 27rem;
-	}
-	.signer::before {
-		width: 96%;
+	.try {
+		left: var(--pad);
+		text-align: left;
 	}
 	.picture {
-		border-radius: 1.3rem;
 		aspect-ratio: 4 / 3.4;
+		border-radius: 1.6rem;
 	}
 	.promise {
 		padding: 0.6rem 1rem;
-		font-size: 1rem;
+		font-size: 0.8rem;
 	}
 	.result {
 		min-height: 0;
@@ -399,13 +422,18 @@ footer p {
 		flex-wrap: wrap;
 	}
 }
+@media (max-width: 26rem) {
+	.top nav {
+		gap: 0.8rem;
+		font-size: 0.8rem;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
-	.button,
-	#start,
-	#words button {
-		transition: none;
+	* {
+		animation: none !important;
+		transition: none !important;
 	}
 }
