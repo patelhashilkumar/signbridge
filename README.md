@@ -25,7 +25,7 @@ Average and spread of three seeds. The first row has 192 test videos. The second
 | Words shown, when the sign is one of the 50 (new sessions) | 88% |
 | Right, when a word is shown (new sessions) | 90% |
 | **A sign outside the 50 is wrongly shown as a word** | **54%** |
-| Speed on my laptop | about 20 pictures a second |
+| Speed on my laptop, while it was also training | 14 to 23 pictures a second |
 
 Sources: [`sureness.json`](results/sureness.json), [`unknown.json`](results/unknown.json), [`browser.json`](results/browser.json).
 
@@ -38,7 +38,7 @@ camera > 74 points for hands, body and face (MediaPipe) > move and scale to the 
 
 - **Points, not pictures.** They are small and fast, and they hide the face.
 - **One cleaning step, written twice.** Python trains and TypeScript runs live. A small difference between the two is the usual reason a model works in a notebook and fails in an app, so a test compares them on 20 real videos (within 0.0001) and compares the model's scores on 50 samples.
-- **Checked end to end.** 20 sign videos were played into the page's camera in Chrome.
+- **Checked end to end.** 20 sign videos were played three times each into the live page's camera in Chrome: 59 of 60 were right. The shipped model had trained on these videos, so this checks the browser code, not the model.
 - **Nothing can be sent.** The browser is told to block every other site, and a test watches the network while the camera runs. After loading, there are no requests at all.
 
 ## What fails

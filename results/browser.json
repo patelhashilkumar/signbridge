@@ -1,0 +1,365 @@
+{
+ "what": "Videos from the dataset, played in a loop into the page's camera. The shipped model has seen them in training, so this checks the browser code and not the model.",
+ "rows": [
+  {
+   "sign": "Big large",
+   "said": [
+    {
+     "word": "Big / large",
+     "top": "Big / large 91%"
+    },
+    {
+     "word": "Big / large",
+     "top": "Big / large 97%"
+    },
+    {
+     "word": "Big / large",
+     "top": "Big / large 91%"
+    }
+   ],
+   "speed": "22 pictures a second"
+  },
+  {
+   "sign": "Bird",
+   "said": [
+    {
+     "word": "Bird",
+     "top": "Bird 99%"
+    },
+    {
+     "word": "Bird",
+     "top": "Bird 99%"
+    },
+    {
+     "word": "Bird",
+     "top": "Bird 99%"
+    }
+   ],
+   "speed": "20 pictures a second"
+  },
+  {
+   "sign": "Black",
+   "said": [
+    {
+     "word": "Black",
+     "top": "Black 75%"
+    },
+    {
+     "word": "Black",
+     "top": "Black 88%"
+    },
+    {
+     "word": "Black",
+     "top": "Black 77%"
+    }
+   ],
+   "speed": "20 pictures a second"
+  },
+  {
+   "sign": "Cow",
+   "said": [
+    {
+     "word": "Cow",
+     "top": "Cow 99%"
+    },
+    {
+     "word": "Cow",
+     "top": "Cow 99%"
+    },
+    {
+     "word": "Cow",
+     "top": "Cow 99%"
+    }
+   ],
+   "speed": "21 pictures a second"
+  },
+  {
+   "sign": "Dog",
+   "said": [
+    {
+     "word": "Dog",
+     "top": "Dog 99%"
+    },
+    {
+     "word": "Dog",
+     "top": "Dog 99%"
+    },
+    {
+     "word": "Dog",
+     "top": "Dog 99%"
+    }
+   ],
+   "speed": "21 pictures a second"
+  },
+  {
+   "sign": "Good",
+   "said": [
+    {
+     "word": "Good",
+     "top": "Good 99%"
+    },
+    {
+     "word": "Good",
+     "top": "Good 99%"
+    },
+    {
+     "word": "Good",
+     "top": "Good 98%"
+    }
+   ],
+   "speed": "22 pictures a second"
+  },
+  {
+   "sign": "Happy",
+   "said": [
+    {
+     "word": "Happy",
+     "top": "Happy 98%"
+    },
+    {
+     "word": "Happy",
+     "top": "Happy 95%"
+    },
+    {
+     "word": "Happy",
+     "top": "Happy 98%"
+    }
+   ],
+   "speed": "20 pictures a second"
+  },
+  {
+   "sign": "Hat",
+   "said": [
+    {
+     "word": "Hat",
+     "top": "Hat 99%"
+    },
+    {
+     "word": "Hat",
+     "top": "Hat 99%"
+    },
+    {
+     "word": "Hat",
+     "top": "Hat 99%"
+    }
+   ],
+   "speed": "23 pictures a second"
+  },
+  {
+   "sign": "Hot",
+   "said": [
+    {
+     "word": "Hot",
+     "top": "Hot 98%"
+    },
+    {
+     "word": "Hot",
+     "top": "Hot 97%"
+    },
+    {
+     "word": "Hot",
+     "top": "Hot 97%"
+    }
+   ],
+   "speed": "16 pictures a second"
+  },
+  {
+   "sign": "Long",
+   "said": [
+    {
+     "word": "Long",
+     "top": "Long 98%"
+    },
+    {
+     "word": "Long",
+     "top": "Long 98%"
+    },
+    {
+     "word": "Long",
+     "top": "Long 98%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  },
+  {
+   "sign": "Loud",
+   "said": [
+    {
+     "word": "Loud",
+     "top": "Loud 93%"
+    },
+    {
+     "word": "Loud",
+     "top": "Loud 90%"
+    },
+    {
+     "word": "Loud",
+     "top": "Loud 93%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  },
+  {
+   "sign": "Monday",
+   "said": [
+    {
+     "word": "Monday",
+     "top": "Monday 97%"
+    },
+    {
+     "word": "Monday",
+     "top": "Monday 97%"
+    },
+    {
+     "word": "Monday",
+     "top": "Monday 98%"
+    }
+   ],
+   "speed": "19 pictures a second"
+  },
+  {
+   "sign": "New",
+   "said": [
+    {
+     "word": "New",
+     "top": "New 99%"
+    },
+    {
+     "word": "New",
+     "top": "New 98%"
+    },
+    {
+     "word": "New",
+     "top": "New 97%"
+    }
+   ],
+   "speed": "15 pictures a second"
+  },
+  {
+   "sign": "Quiet",
+   "said": [
+    {
+     "word": "Quiet",
+     "top": "Quiet 99%"
+    },
+    {
+     "word": "Quiet",
+     "top": "Quiet 98%"
+    },
+    {
+     "word": "Quiet",
+     "top": "Quiet 99%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  },
+  {
+   "sign": "Red",
+   "said": [
+    {
+     "word": "Red",
+     "top": "Red 98%"
+    },
+    {
+     "word": "Red",
+     "top": "Red 99%"
+    },
+    {
+     "word": "Red",
+     "top": "Red 97%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  },
+  {
+   "sign": "Shoes",
+   "said": [
+    {
+     "word": "Shoes",
+     "top": "Shoes 99%"
+    },
+    {
+     "word": "Shoes",
+     "top": "Shoes 97%"
+    },
+    {
+     "word": "Shoes",
+     "top": "Shoes 97%"
+    }
+   ],
+   "speed": "16 pictures a second"
+  },
+  {
+   "sign": "Short",
+   "said": [
+    {
+     "word": "Short",
+     "top": "Short 70%"
+    },
+    {
+     "word": "Short",
+     "top": "Short 90%"
+    },
+    {
+     "word": "Short",
+     "top": "Short 85%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  },
+  {
+   "sign": "Small little",
+   "said": [
+    {
+     "word": "Small / little",
+     "top": "Small / little 98%"
+    },
+    {
+     "word": "Small / little",
+     "top": "Small / little 99%"
+    },
+    {
+     "word": "Small / little",
+     "top": "Small / little 91%"
+    }
+   ],
+   "speed": "15 pictures a second"
+  },
+  {
+   "sign": "T-Shirt",
+   "said": [
+    {
+     "word": "Pen",
+     "top": "Pen 91%"
+    },
+    {
+     "word": "T-Shirt",
+     "top": "T-Shirt 92%"
+    },
+    {
+     "word": "T-Shirt",
+     "top": "T-Shirt 98%"
+    }
+   ],
+   "speed": "16 pictures a second"
+  },
+  {
+   "sign": "White",
+   "said": [
+    {
+     "word": "White",
+     "top": "White 99%"
+    },
+    {
+     "word": "White",
+     "top": "White 99%"
+    },
+    {
+     "word": "White",
+     "top": "White 99%"
+    }
+   ],
+   "speed": "14 pictures a second"
+  }
+ ]
+}
