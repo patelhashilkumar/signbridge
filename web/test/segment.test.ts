@@ -48,3 +48,9 @@ it("ignores hands that never move, and very short movements", () => {
 it("cuts endless movement into pieces of four seconds", () => {
 	expect(play(moving(250))).toHaveLength(2);
 });
+
+it("leaves out hands that rest between two signs, however long", () => {
+	const lengths = play([...moving(25), ...still(120), ...moving(25), ...none(12)]);
+	expect(lengths).toHaveLength(2);
+	for (const length of lengths) expect(length).toBeLessThan(35);
+});

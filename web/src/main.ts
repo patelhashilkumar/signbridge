@@ -104,7 +104,8 @@ async function begin() {
 		}
 		stop = close;
 	} catch {
-		end("The camera is not available. Allow it in the browser's address bar, then try again.");
+		if (mine === run)
+			end("The camera is not available. Allow it in the browser's address bar, then try again.");
 		return;
 	}
 	state.textContent = "Loading the models, about 30 MB the first time…";
@@ -122,7 +123,8 @@ async function begin() {
 		watch(mine, find, predict);
 	} catch (error) {
 		console.error(error);
-		end("The models could not start on this device. Please try Chrome or Edge on a computer.");
+		if (mine === run)
+			end("The models could not start on this device. Please try Chrome or Edge on a computer.");
 	}
 }
 

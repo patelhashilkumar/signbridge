@@ -19,7 +19,7 @@ from listing import index as build_index
 from remote_zip import RemoteFile
 
 OUT = Path("data/landmarks")
-MODELS = Path("web/public/models")
+MODELS = Path("public/models")
 WIDTH = 640
 DOWNLOADS, WORKERS = 6, 4
 

@@ -21,6 +21,7 @@ jobs:
           uv run --no-project ruff check train export eval data tests
           uv run --no-project python -m pytest -q
   web:
+    needs: python # deploy only when both test sets pass
     runs-on: ubuntu-latest
     env:
       CAN_DEPLOY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CLOUDFLARE_API_TOKEN != '' }}

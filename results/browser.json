@@ -6,7 +6,7 @@
    "said": [
     {
      "word": "Big / large",
-     "top": "Big / large 91%"
+     "top": "Big / large 95%"
     },
     {
      "word": "Big / large",
@@ -14,17 +14,17 @@
     },
     {
      "word": "Big / large",
-     "top": "Big / large 91%"
+     "top": "Big / large 98%"
     }
    ],
-   "speed": "22 pictures a second"
+   "speed": "26 pictures a second"
   },
   {
    "sign": "Bird",
    "said": [
     {
      "word": "Bird",
-     "top": "Bird 99%"
+     "top": "Bird 98%"
     },
     {
      "word": "Bird",
@@ -32,28 +32,28 @@
     },
     {
      "word": "Bird",
-     "top": "Bird 99%"
+     "top": "Bird 97%"
     }
    ],
-   "speed": "20 pictures a second"
+   "speed": "24 pictures a second"
   },
   {
    "sign": "Black",
    "said": [
     {
-     "word": "Black",
-     "top": "Black 75%"
+     "word": "Not sure",
+     "top": "Summer 52%"
     },
     {
      "word": "Black",
-     "top": "Black 88%"
+     "top": "Black 68%"
     },
     {
      "word": "Black",
-     "top": "Black 77%"
+     "top": "Black 61%"
     }
    ],
-   "speed": "20 pictures a second"
+   "speed": "25 pictures a second"
   },
   {
    "sign": "Cow",
@@ -71,7 +71,7 @@
      "top": "Cow 99%"
     }
    ],
-   "speed": "21 pictures a second"
+   "speed": "27 pictures a second"
   },
   {
    "sign": "Dog",
@@ -89,32 +89,32 @@
      "top": "Dog 99%"
     }
    ],
-   "speed": "21 pictures a second"
+   "speed": "23 pictures a second"
   },
   {
    "sign": "Good",
    "said": [
     {
      "word": "Good",
-     "top": "Good 99%"
-    },
-    {
-     "word": "Good",
-     "top": "Good 99%"
+     "top": "Good 94%"
     },
     {
      "word": "Good",
      "top": "Good 98%"
+    },
+    {
+     "word": "Good",
+     "top": "Good 97%"
     }
    ],
-   "speed": "22 pictures a second"
+   "speed": "25 pictures a second"
   },
   {
    "sign": "Happy",
    "said": [
     {
      "word": "Happy",
-     "top": "Happy 98%"
+     "top": "Happy 97%"
     },
     {
      "word": "Happy",
@@ -122,17 +122,17 @@
     },
     {
      "word": "Happy",
-     "top": "Happy 98%"
+     "top": "Happy 97%"
     }
    ],
-   "speed": "20 pictures a second"
+   "speed": "24 pictures a second"
   },
   {
    "sign": "Hat",
    "said": [
     {
      "word": "Hat",
-     "top": "Hat 99%"
+     "top": "Hat 98%"
     },
     {
      "word": "Hat",
@@ -143,25 +143,25 @@
      "top": "Hat 99%"
     }
    ],
-   "speed": "23 pictures a second"
+   "speed": "27 pictures a second"
   },
   {
    "sign": "Hot",
    "said": [
     {
      "word": "Hot",
-     "top": "Hot 98%"
+     "top": "Hot 96%"
     },
     {
      "word": "Hot",
-     "top": "Hot 97%"
+     "top": "Hot 96%"
     },
     {
      "word": "Hot",
-     "top": "Hot 97%"
+     "top": "Hot 90%"
     }
    ],
-   "speed": "16 pictures a second"
+   "speed": "26 pictures a second"
   },
   {
    "sign": "Long",
@@ -172,39 +172,39 @@
     },
     {
      "word": "Long",
-     "top": "Long 98%"
+     "top": "Long 97%"
     },
     {
      "word": "Long",
-     "top": "Long 98%"
+     "top": "Long 97%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "27 pictures a second"
   },
   {
    "sign": "Loud",
    "said": [
     {
      "word": "Loud",
-     "top": "Loud 93%"
+     "top": "Loud 97%"
     },
     {
      "word": "Loud",
-     "top": "Loud 90%"
+     "top": "Loud 95%"
     },
     {
      "word": "Loud",
-     "top": "Loud 93%"
+     "top": "Loud 96%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "24 pictures a second"
   },
   {
    "sign": "Monday",
    "said": [
     {
      "word": "Monday",
-     "top": "Monday 97%"
+     "top": "Monday 99%"
     },
     {
      "word": "Monday",
@@ -212,10 +212,10 @@
     },
     {
      "word": "Monday",
-     "top": "Monday 98%"
+     "top": "Monday 99%"
     }
    ],
-   "speed": "19 pictures a second"
+   "speed": "25 pictures a second"
   },
   {
    "sign": "New",
@@ -226,22 +226,18 @@
     },
     {
      "word": "New",
-     "top": "New 98%"
+     "top": "New 99%"
     },
     {
      "word": "New",
-     "top": "New 97%"
+     "top": "New 98%"
     }
    ],
-   "speed": "15 pictures a second"
+   "speed": "27 pictures a second"
   },
   {
    "sign": "Quiet",
    "said": [
-    {
-     "word": "Quiet",
-     "top": "Quiet 99%"
-    },
     {
      "word": "Quiet",
      "top": "Quiet 98%"
@@ -249,27 +245,31 @@
     {
      "word": "Quiet",
      "top": "Quiet 99%"
+    },
+    {
+     "word": "Quiet",
+     "top": "Quiet 98%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "25 pictures a second"
   },
   {
    "sign": "Red",
    "said": [
     {
      "word": "Red",
-     "top": "Red 98%"
+     "top": "Red 97%"
     },
     {
      "word": "Red",
-     "top": "Red 99%"
+     "top": "Red 97%"
     },
     {
      "word": "Red",
      "top": "Red 97%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "24 pictures a second"
   },
   {
    "sign": "Shoes",
@@ -280,68 +280,68 @@
     },
     {
      "word": "Shoes",
-     "top": "Shoes 97%"
+     "top": "Shoes 99%"
     },
     {
      "word": "Shoes",
-     "top": "Shoes 97%"
+     "top": "Shoes 99%"
     }
    ],
-   "speed": "16 pictures a second"
+   "speed": "29 pictures a second"
   },
   {
    "sign": "Short",
    "said": [
     {
      "word": "Short",
-     "top": "Short 70%"
+     "top": "Short 91%"
     },
     {
      "word": "Short",
-     "top": "Short 90%"
+     "top": "Short 91%"
     },
     {
      "word": "Short",
-     "top": "Short 85%"
+     "top": "Short 93%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "25 pictures a second"
   },
   {
    "sign": "Small little",
    "said": [
     {
      "word": "Small / little",
+     "top": "Small / little 97%"
+    },
+    {
+     "word": "Small / little",
+     "top": "Small / little 97%"
+    },
+    {
+     "word": "Small / little",
      "top": "Small / little 98%"
-    },
-    {
-     "word": "Small / little",
-     "top": "Small / little 99%"
-    },
-    {
-     "word": "Small / little",
-     "top": "Small / little 91%"
     }
    ],
-   "speed": "15 pictures a second"
+   "speed": "28 pictures a second"
   },
   {
    "sign": "T-Shirt",
    "said": [
     {
-     "word": "Pen",
-     "top": "Pen 91%"
+     "word": "T-Shirt",
+     "top": "T-Shirt 99%"
     },
     {
      "word": "T-Shirt",
-     "top": "T-Shirt 92%"
+     "top": "T-Shirt 99%"
     },
     {
      "word": "T-Shirt",
-     "top": "T-Shirt 98%"
+     "top": "T-Shirt 99%"
     }
    ],
-   "speed": "16 pictures a second"
+   "speed": "24 pictures a second"
   },
   {
    "sign": "White",
@@ -351,15 +351,15 @@
      "top": "White 99%"
     },
     {
-     "word": "White",
-     "top": "White 99%"
+     "word": "I",
+     "top": "I 73%"
     },
     {
      "word": "White",
-     "top": "White 99%"
+     "top": "White 98%"
     }
    ],
-   "speed": "14 pictures a second"
+   "speed": "26 pictures a second"
   }
  ]
 }

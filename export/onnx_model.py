@@ -22,17 +22,28 @@ def soften(chance: np.ndarray, temperature: float) -> np.ndarray:
     return scores / scores.sum(1, keepdims=True)
 
 
-def sureness() -> dict:
-    """Uses the videos of new sessions: how sure must the model be, so that 9 in 10 shown words are right?"""
-    saved = np.load("train/runs/chances.npz")
-    rows = np.concatenate([saved[f"new_sessions/{KIND}/{seed}/{r}"] for seed in SEEDS for r in range(5)])
+def choose(rows: np.ndarray) -> tuple[float, float]:
+    """The temperature that fits best, and how sure the model must be so that 9 in 10 shown words are right."""
     truth, chance = rows[:, 0].astype(int), rows[:, 1:]
     losses = {t: -np.log(soften(chance, t)[np.arange(len(truth)), truth] + 1e-12).mean() for t in np.arange(0.4, 3.01, 0.05)}
     temperature = min(losses, key=losses.get)
     sure, right = soften(chance, temperature).max(1), chance.argmax(1) == truth
     threshold = next((t for t in np.arange(0.3, 0.99, 0.01) if right[sure >= t].mean() >= WANTED_RIGHT), 0.95)
-    shown = sure >= threshold
-    return {"temperature": round(float(temperature), 2), "threshold": round(float(threshold), 2),
+    return round(float(temperature), 2), round(float(threshold), 2)
+
+
+def sureness() -> dict:
+    """Chosen on the videos of new sessions. The two shares are honest: each round uses limits chosen on the other four."""
+    saved = np.load("train/runs/chances.npz")
+    rounds = [np.concatenate([saved[f"new_sessions/{KIND}/{seed}/{r}"] for seed in SEEDS]) for r in range(5)]
+    shown, right = [], []
+    for r, rows in enumerate(rounds):
+        temperature, threshold = choose(np.concatenate([other for o, other in enumerate(rounds) if o != r]))
+        shown.append(soften(rows[:, 1:], temperature).max(1) >= threshold)
+        right.append(rows[:, 1:].argmax(1) == rows[:, 0])
+    shown, right = np.concatenate(shown), np.concatenate(right)
+    temperature, threshold = choose(np.concatenate(rounds))
+    return {"temperature": temperature, "threshold": threshold,
             "words_shown": round(float(shown.mean()), 3), "right_when_shown": round(float(right[shown].mean()), 3)}
 
 

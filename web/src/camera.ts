@@ -29,7 +29,16 @@ async function open(delegate: "GPU" | "CPU"): Promise<Finder> {
 	};
 }
 
-export const openFinder = () => open("GPU").catch(() => open("CPU"));
+let finder: Promise<Finder> | undefined;
+
+/** Loads the three models once, and keeps them for the next start. */
+export function openFinder(): Promise<Finder> {
+	finder ??= open("GPU").catch(() => open("CPU"));
+	finder.catch(() => {
+		finder = undefined;
+	});
+	return finder;
+}
 
 /** The size used for training. A smaller picture is also faster. */
 export async function openCamera(video: HTMLVideoElement): Promise<() => void> {
@@ -37,10 +46,16 @@ export async function openCamera(video: HTMLVideoElement): Promise<() => void> {
 		audio: false,
 		video: { width: { ideal: 640 }, height: { ideal: 360 }, facingMode: "user" },
 	});
-	video.srcObject = stream;
-	await video.play();
-	return () => {
+	const close = () => {
 		for (const track of stream.getTracks()) track.stop();
-		video.srcObject = null;
+		if (video.srcObject === stream) video.srcObject = null;
 	};
+	video.srcObject = stream;
+	try {
+		await video.play();
+	} catch (error) {
+		close(); // never leave the camera on behind an error message
+		throw error;
+	}
+	return close;
 }
