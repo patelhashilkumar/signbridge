@@ -49,13 +49,7 @@ How sure the model must be was chosen on four rounds of sessions and scored on t
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Camera] --> B[54 points for hands and body] --> C[Move and scale to the shoulders] --> D[48 frames]
-  D --> E[Small transformer, ONNX] --> F{Sure enough?}
-  F -->|yes| G[The word]
-  F -->|no| H[Not sure]
-```
+<img src="docs/how.svg" alt="The camera picture becomes 54 points, which are scaled and given to a small model. It shows a word, or says that it is not sure.">
 
 - **Points, not pictures.** They are small and fast, and they hide the face. The model has room for 20 face points too, but they are always empty (see the bug below).
 - **One cleaning step, written twice.** Python trains and TypeScript runs live. A small difference between the two is the usual reason a model works in a notebook and fails in an app, so a test compares them on 20 real videos (within 0.0001) and compares the model's scores on 50 samples.
