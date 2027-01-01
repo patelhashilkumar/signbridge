@@ -8,7 +8,8 @@ const SLOW = 2.6;
 const PAUSE_MS = 450;
 /** The hands start and end at rest, so only the middle of a recording is shown. */
 const [FROM, TO] = [0.14, 0.86];
-const STILL_AT = 0.5;
+/** Where a sign stands still: in the middle, with the hands up. */
+const REST_MS = SIGN_MS / 2;
 // Places in the list of points: see BODY in points.ts.
 const [NOSE, SHOULDERS, ELBOWS, WRISTS] = [42, [43, 44], [45, 46], [47, 48]] as const;
 const FINGERS = [
@@ -34,6 +35,7 @@ const COLOURS = {
 export type Signer = {
 	play(index: number): Promise<void>;
 	setSlow(isSlow: boolean): void;
+	toggle(): void;
 };
 
 export function openSigner(
@@ -41,13 +43,18 @@ export function openSigner(
 	dotted: HTMLCanvasElement,
 	onWord: (index: number) => void,
 	first: number,
+	onPlaying: (isPlaying: boolean) => void,
 ): Signer {
 	const isStill = matchMedia("(prefers-reduced-motion: reduce)").matches;
-	const data = fetch("/model/replays.bin").then(
-		async (answer) => new Int16Array(await answer.arrayBuffer()),
-	);
+	const data = fetch("/model/replays.bin").then(async (answer) => {
+		if (!answer.ok) throw new Error("no recordings");
+		return new Int16Array(await answer.arrayBuffer());
+	});
 	let clips: Int16Array | undefined;
-	let [word, passed, last, slow] = [first, 0, 0, 1];
+	let [word, passed, last, slow] = [first, isStill ? REST_MS : 0, 0, 1];
+	/** How often the sign is still to be played. With less motion, nothing plays until it is asked for. */
+	let left = isStill ? 0 : Number.POSITIVE_INFINITY;
+	const isCameraOn = () => document.body.classList.contains("on");
 	let palms = [0.3, 0.3];
 	const seen = new Set<Element>();
 
@@ -225,17 +232,20 @@ export function openSigner(
 		drawArm(pen, 1, time);
 	}
 	const paintAll = () => {
-		const time = isStill ? STILL_AT : FROM + (TO - FROM) * Math.min(1, passed / SIGN_MS);
+		const time = FROM + (TO - FROM) * Math.min(1, passed / SIGN_MS);
 		for (const board of [canvas, dotted]) if (seen.has(board)) paint(board, time);
 	};
 
+	function setLeft(times: number) {
+		left = times;
+		onPlaying(left > 0);
+	}
 	function choose(index: number) {
 		word = index;
 		if (clips) {
 			const bytes = clips;
 			palms = [0, 1].map((which) => palmOf(bytes, POINTS, word, which));
 		}
-		passed = 0;
 		onWord(index);
 		paintAll();
 	}
@@ -243,10 +253,13 @@ export function openSigner(
 		requestAnimationFrame(frame);
 		const step = Math.min(50, now - last);
 		last = now;
-		// The drawing rests while the camera works, so that the camera gets the whole computer.
-		if (seen.size === 0 || document.body.classList.contains("on")) return;
+		// While the camera works the drawing does not loop, so that the camera gets the whole computer.
+		if (seen.size === 0 || left === 0 || (isCameraOn() && left > 1)) return;
 		passed += step / slow;
-		if (passed > SIGN_MS + PAUSE_MS) passed = 0;
+		if (passed > SIGN_MS + PAUSE_MS) {
+			setLeft(left - 1);
+			passed = left > 0 ? 0 : REST_MS;
+		}
 		paintAll();
 	}
 	const fit = new ResizeObserver(() => {
@@ -264,16 +277,25 @@ export function openSigner(
 		paintAll();
 	});
 	for (const board of [canvas, dotted]) watch.observe(board);
+	data.catch(() => onWord(-1));
 	void data.then((bytes) => {
 		clips = bytes;
 		choose(word);
 		for (const board of [canvas, dotted]) fit.observe(board);
-		if (!isStill) requestAnimationFrame(frame);
+		onPlaying(left > 0);
+		requestAnimationFrame(frame);
 	});
 	return {
 		async play(index: number) {
 			await data;
+			passed = 0;
+			// A picked word is always shown once, also when the drawing is paused or the camera is on.
+			if (left === 0 || isCameraOn()) setLeft(1);
 			choose(index);
+		},
+		toggle() {
+			if (left > 0) setLeft(0);
+			else setLeft(isCameraOn() ? 1 : Number.POSITIVE_INFINITY);
 		},
 		setSlow(isSlow: boolean) {
 			slow = isSlow ? SLOW : 1;

@@ -25,7 +25,7 @@
 		<figure class="board">
 			<canvas id="signer" role="img" aria-label="A drawn person making a sign"></canvas>
 			<figcaption><p id="playing"></p>
-				<div class="keys"><button type="button" id="before" aria-label="The word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="after" aria-label="The next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+				<div class="keys"><button type="button" id="before" aria-label="The word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="play">Pause</button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="after" aria-label="The next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 			</figcaption>
 		</figure>
 		<ul id="words" aria-label="The 50 words" data-lenis-prevent></ul>
@@ -36,7 +36,7 @@
 			<svg class="seat" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#8fb0ff" stroke-width="2.500" stroke-dasharray="7 6" stroke-linecap="round"><ellipse cx="160" cy="62" rx="23" ry="30"/><path d="M96 182c0-52 22-74 64-74s64 22 64 74"/><path d="M58 120c-8-22-4-42 8-48 14-6 24 10 22 30M262 120c8-22 4-42-8-48-14-6-24 10-22 30"/></g></svg>
 			<video id="video" playsinline muted></video>
 			<canvas id="drawing"></canvas>
-			<div class="promise"><b>Your video stays on this device.</b> The page is not able to send it anywhere.</div>
+			<div class="promise"><b>Your video stays on this device.</b> The page cannot send it to any other site.</div>
 		</div>
 		<div class="result">
 			<p id="word" aria-live="assertive">&nbsp;</p>

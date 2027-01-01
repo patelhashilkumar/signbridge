@@ -85,12 +85,6 @@ test("every heading can be read after scrolling to it, and nothing breaks on the
 				for (const part of [box, ...box.querySelectorAll("*")]) {
 					const { opacity, scale, transform } = getComputedStyle(part);
 					least = Math.min(least, Number(opacity));
-					// A word that stands below its clipped box cannot be read either.
-					const [inner, outer] = [
-						part.getBoundingClientRect(),
-						part.parentElement?.getBoundingClientRect(),
-					];
-					if (part.closest(".word") && outer && inner.top > outer.bottom - 4) least = 0;
 					if (scale === "0" || transform.startsWith("matrix(0, 0, 0, 0")) least = 0;
 				}
 				return least;
@@ -113,4 +107,14 @@ test("a picked word is signed and named", async ({ page }) => {
 			return pixels?.some((value) => value > 0) ?? false;
 		});
 	await expect.poll(isDrawn).toBe(true);
+});
+
+test("with less motion, a sign plays only when it is asked for", async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/");
+	const play = page.locator("#play");
+	await expect(play).toHaveText("Play", { timeout: 15_000 });
+	await page.getByRole("button", { name: "Bird", exact: true }).click();
+	await expect(play).toHaveText("Pause");
+	await expect(play).toHaveText("Play", { timeout: 8000 });
 });

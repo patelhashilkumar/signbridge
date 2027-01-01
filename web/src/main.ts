@@ -3,7 +3,7 @@ import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
 import type { Answer, Info } from "./model.ts";
 import { openModel, useLocalEngine } from "./model.ts";
-import { changeWord, startMotion } from "./motion.ts";
+import { changeWord, lenis, startMotion } from "./motion.ts";
 import { normalise } from "./normalise.ts";
 import type { Frame } from "./points.ts";
 import { HANDS } from "./points.ts";
@@ -29,6 +29,9 @@ async function loadInfo(): Promise<Info> {
 	return (await (await fetch("/model/info.json")).json()) as Info;
 }
 const info = loadInfo();
+info.catch(() => {
+	$("playing").textContent = "The words could not be loaded. Please reload the page.";
+});
 void info.then(({ words }) => {
 	const buttons = words.map((one) =>
 		Object.assign(document.createElement("button"), { type: "button", textContent: one }),
@@ -48,7 +51,7 @@ void info.then(({ words }) => {
 		$<HTMLCanvasElement>("dots"),
 		(index) => {
 			current = index;
-			const name = words[index] ?? "";
+			const name = words[index] ?? "The signs could not be loaded";
 			changeWord($("playing"), name);
 			$("signer").setAttribute("aria-label", `A drawn person signing “${name}”`);
 			for (const [i, button] of buttons.entries())
@@ -60,11 +63,15 @@ void info.then(({ words }) => {
 				list.scrollTo({
 					top: button.offsetTop - list.clientHeight / 2,
 					left: button.offsetLeft - list.clientWidth / 2,
-					behavior: "smooth",
+					behavior: lenis ? "smooth" : "auto",
 				});
 		},
 		first,
+		(isPlaying) => {
+			$("play").textContent = isPlaying ? "Pause" : "Play";
+		},
 	);
+	$("play").addEventListener("click", () => signer.toggle());
 	for (const [i, button] of buttons.entries())
 		button.addEventListener("click", () => void signer.play(i));
 	const go = (step: number) => void signer.play((current + step + words.length) % words.length);
@@ -191,9 +198,11 @@ function watch(
 		const frame = find(video, now);
 		draw(frame);
 		const sign = segmenter.push(frame, now);
-		state.textContent = segmenter.isSigning
+		const says = segmenter.isSigning
 			? "Watching your sign…"
 			: "Ready. Show a sign, then lower your hands.";
+		// Written only when it changes, because a screen reader says it every time.
+		if (state.textContent !== says) state.textContent = says;
 		times.push(now);
 		while ((times[0] ?? now) < now - 2000) times.shift();
 		$("speed").textContent = `${Math.round(times.length / 2)} pictures a second`;

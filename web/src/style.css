@@ -204,6 +204,9 @@ h1 span {
 	background: var(--ink);
 	color: #fff;
 }
+#play {
+	width: 5.2rem;
+}
 .keys svg {
 	width: 1.4rem;
 	fill: none;
@@ -348,6 +351,9 @@ h1 span {
 	font-size: 1.15rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
+}
+.so-far:has(#history:empty) {
+	visibility: hidden;
 }
 #history {
 	display: flex;
@@ -521,6 +527,18 @@ footer p {
 	}
 }
 @media (max-width: 34rem) {
+	.board figcaption {
+		position: static;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	#playing {
+		width: 100%;
+	}
+	.keys {
+		width: 100%;
+		justify-content: space-between;
+	}
 	.top nav a:nth-child(-n + 2) {
 		display: none;
 	}
