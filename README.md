@@ -1,17 +1,17 @@
 <div align="center">
 
-<a href="https://signbridge.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="Two pearl hands sign words from real recordings, in front of the word itself in giant letters"></a>
+<a href="https://signbridge.your-people.workers.dev"><img src="docs/demo.gif" width="800" alt="A flat drawn person signs words from real recordings, next to the list of 50 words"></a>
 
 # SignBridge
 
 **Shows the word for 50 signs of Indian Sign Language, using your camera. The video never leaves your browser.**
 
-<a href="https://signbridge.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-5b2be0?style=for-the-badge"></a>
+<a href="https://signbridge.your-people.workers.dev"><img alt="Open the live site" src="https://img.shields.io/badge/live_site-open-2f5bff?style=for-the-badge"></a>
 
 <a href="https://github.com/patelhashilkumar/signbridge/actions/workflows/ci-deploy.yml"><img alt="Tests" src="https://github.com/patelhashilkumar/signbridge/actions/workflows/ci-deploy.yml/badge.svg"></a>
-<img alt="model: 2.8 MB transformer" src="https://img.shields.io/badge/model-2.8%20MB%20transformer-5b2be0">
-<img alt="privacy: video stays on the device" src="https://img.shields.io/badge/privacy-video%20stays%20on%20the%20device-5b2be0">
-<img alt="tests: 15 + 16" src="https://img.shields.io/badge/tests-15%20%2B%2016-5b2be0">
+<img alt="model: 2.8 MB transformer" src="https://img.shields.io/badge/model-2.8%20MB%20transformer-2f5bff">
+<img alt="privacy: video stays on the device" src="https://img.shields.io/badge/privacy-video%20stays%20on%20the%20device-2f5bff">
+<img alt="tests: 15 + 16" src="https://img.shields.io/badge/tests-15%20%2B%2016-2f5bff">
 <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-555">
 
 <a href="#results">Results</a> &nbsp;•&nbsp; <a href="#how-it-works">How it works</a> &nbsp;•&nbsp; <a href="#what-fails">What fails</a> &nbsp;•&nbsp; <a href="#run-it">Run it</a>
@@ -109,7 +109,7 @@ The cleaned points are in this repository, so training needs no download. The ot
 
 ## Credits
 
-Data: [INCLUDE](https://zenodo.org/records/4010759) by Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar and Mitesh Khapra (AI4Bharat, 2020), CC BY 4.0. The points in `data/clean.npz` are made from their videos. Points: Google [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Code: MIT. Font: Unbounded by NaN and Studio Koto (OFL). The pearl hands are drawn live by a small shader in [`web/src/replay.ts`](web/src/replay.ts). Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
+Data: [INCLUDE](https://zenodo.org/records/4010759) by Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar and Mitesh Khapra (AI4Bharat, 2020), CC BY 4.0. The points in `data/clean.npz` are made from their videos. Points: Google [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Code: MIT. Font: Figtree by Erik Kennedy (OFL). The signer is a flat drawing, moved by the recorded points in [`web/src/signer.ts`](web/src/signer.ts). Movement: [Motion](https://motion.dev) and smooth scrolling by [Lenis](https://github.com/darkroomengineering/lenis) (both MIT).
 
 ---
 

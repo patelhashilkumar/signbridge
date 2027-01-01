@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignBridge: 50 Indian Sign Language words, in your browser</title>
 <meta name="description" content="Recognises 50 Indian Sign Language words with your camera. The video never leaves your device.">
-<meta name="theme-color" content="#efeaf9">
+<meta name="theme-color" content="#cfe3ff">
 <meta property="og:title" content="SignBridge">
 <meta property="og:description" content="Recognises 50 Indian Sign Language words with your camera. The video never leaves your device.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,25 +13,27 @@
 <body>
 <main>
 	<section class="hero" id="hero">
-		<canvas id="bust" aria-hidden="true"></canvas>
-		<p id="playing" aria-hidden="true"></p>
-		<canvas id="signer" role="img" aria-label="Two hands making a sign"></canvas>
 		<header class="top">
 			<a class="brand" href="/">SignBridge</a>
-			<nav aria-label="Page"><a href="#know">The words</a><a href="#scores">Scores</a><a href="https://github.com/patelhashilkumar/signbridge">GitHub</a></nav>
+			<nav aria-label="Page"><a href="#camera">Camera</a><a href="#sees">What it sees</a><a href="#scores">Scores</a><a href="https://github.com/patelhashilkumar/signbridge">GitHub</a></nav>
 		</header>
 		<div class="pitch">
-			<h1>Show a sign. Get the word.</h1>
-			<p><b id="count">50</b> words of Indian Sign Language, one at a time. This is word recognition, not translation: the language has its own grammar.</p>
-		</div>
-		<div class="try">
+			<h1><span>Show a sign.</span> <span>Get the word.</span></h1>
+			<p><b id="count">50</b> words of Indian Sign Language, one at a time. Pick one to see it, then try it yourself.</p>
 			<a class="button" href="#camera">Try it with your camera</a>
-			<p>These hands replay a real recording.</p>
 		</div>
+		<figure class="board">
+			<canvas id="signer" role="img" aria-label="A drawn person making a sign"></canvas>
+			<figcaption><p id="playing"></p>
+				<div class="keys"><button type="button" id="before" aria-label="The word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="after" aria-label="The next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+			</figcaption>
+		</figure>
+		<ul id="words" aria-label="The 50 words" data-lenis-prevent></ul>
 	</section>
 	<section class="stage" id="camera" aria-label="Camera">
+		<h2>Now you try</h2>
 		<div class="picture">
-			<svg class="seat" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#b9a2ff" stroke-width="2.500" stroke-dasharray="7 6" stroke-linecap="round"><ellipse cx="160" cy="62" rx="23" ry="30"/><path d="M96 182c0-52 22-74 64-74s64 22 64 74"/><path d="M58 120c-8-22-4-42 8-48 14-6 24 10 22 30M262 120c8-22 4-42-8-48-14-6-24 10-22 30"/></g></svg>
+			<svg class="seat" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#8fb0ff" stroke-width="2.500" stroke-dasharray="7 6" stroke-linecap="round"><ellipse cx="160" cy="62" rx="23" ry="30"/><path d="M96 182c0-52 22-74 64-74s64 22 64 74"/><path d="M58 120c-8-22-4-42 8-48 14-6 24 10 22 30M262 120c8-22 4-42-8-48-14-6-24 10-22 30"/></g></svg>
 			<video id="video" playsinline muted></video>
 			<canvas id="drawing"></canvas>
 			<div class="promise"><b>Your video stays on this device.</b> The page is not able to send it anywhere.</div>
@@ -46,19 +48,25 @@
 		</div>
 		<div class="so-far"><h2>Words so far</h2><ul id="history"></ul></div>
 	</section>
-	<section class="know" id="know">
-		<i class="drop" aria-hidden="true"></i>
-		<h2>The words it knows</h2>
-		<p>Pick one to see how it is signed.</p>
-		<ul id="words"></ul>
+	<section class="sees" id="sees">
+		<div data-rise>
+			<h2>It sees 54 points, not your picture</h2>
+			<p>Your browser finds the joints of your hands and arms, and throws the picture away. Only the points go to a small model, which also runs on your device.</p>
+			<p>This is word recognition, not translation: the language has its own grammar.</p>
+		</div>
+		<figure><canvas id="dots" role="img" aria-label="The same sign as 54 points"></canvas><figcaption>The sign at the top, as the model gets it</figcaption></figure>
 	</section>
 	<section class="scores" id="scores">
-		<h2>98% looks finished. It is not.</h2>
-		<dl>
-			<div><dt>98%</dt><dd>right on the usual test, where the same people in the same clothes are in training too. The paper behind the data reports 94.5%.</dd></div>
-			<div><dt>84%</dt><dd>right on recording sessions it had never seen. For new people it is probably lower, and that is not tested yet.</dd></div>
-			<div><dt>54%</dt><dd>of signs it does not know are shown as a wrong word. They should give “Not sure”.</dd></div>
+		<div class="intro" data-rise>
+			<h2>98% looks finished. It is not.</h2>
+			<p>A test is easy when the same people, in the same clothes, were also in the training.</p>
+		</div>
+		<dl class="bars">
+			<div><dt>People and clothes it has met</dt><dd>98%</dd><i style="--v:98%"></i></div>
+			<div><dt>Recording sessions it has never seen</dt><dd>84%</dd><i style="--v:84%"></i></div>
+			<div class="open"><dt>New people</dt><dd>Not tested yet</dd><i style="--v:100%"></i></div>
 		</dl>
+		<p class="wrong"><b>54%</b> of signs that are not among the 50 are still shown as a word. They should give “Not sure”.</p>
 	</section>
 </main>
 <footer>

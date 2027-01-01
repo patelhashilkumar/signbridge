@@ -100,12 +100,17 @@ test("every heading can be read after scrolling to it, and nothing breaks on the
 	expect(errors).toEqual([]);
 });
 
-test("the giant word fits on a small phone", async ({ page }) => {
+test("a picked word is signed and named", async ({ page }) => {
 	await page.goto("/");
-	const word = page.locator("#playing span").first();
-	await expect(word).toBeVisible({ timeout: 15_000 });
-	await page.waitForTimeout(1500);
-	const box = await word.boundingBox();
-	expect(box?.x).toBeGreaterThanOrEqual(0);
-	expect((box?.x ?? 0) + (box?.width ?? 999)).toBeLessThanOrEqual(362);
+	await expect(page.locator("#playing")).toHaveText("Hello", { timeout: 15_000 });
+	await page.getByRole("button", { name: "Thank you", exact: true }).click();
+	await expect(page.locator("#playing")).toHaveText("Thank you");
+	await page.getByRole("button", { name: "The next word" }).click();
+	await expect(page.locator("#playing")).toHaveText("Time");
+	const isDrawn = () =>
+		page.locator("#signer").evaluate((canvas: HTMLCanvasElement) => {
+			const pixels = canvas.getContext("2d")?.getImageData(0, 0, canvas.width, canvas.height).data;
+			return pixels?.some((value) => value > 0) ?? false;
+		});
+	await expect.poll(isDrawn).toBe(true);
 });

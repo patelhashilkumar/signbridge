@@ -1,14 +1,14 @@
-import "@fontsource-variable/unbounded";
+import "@fontsource-variable/figtree";
 import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
 import type { Answer, Info } from "./model.ts";
 import { openModel, useLocalEngine } from "./model.ts";
-import { startMotion } from "./motion.ts";
+import { changeWord, startMotion } from "./motion.ts";
 import { normalise } from "./normalise.ts";
 import type { Frame } from "./points.ts";
 import { HANDS } from "./points.ts";
-import { openSigner } from "./replay.ts";
 import { Segmenter } from "./segment.ts";
+import { openSigner } from "./signer.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const video = $<HTMLVideoElement>("video");
@@ -21,6 +21,7 @@ const LINKS = [
 ];
 
 startMotion();
+const FIRST = "Hello";
 let stop: (() => void) | undefined;
 let run = 0;
 
@@ -40,54 +41,41 @@ void info.then(({ words }) => {
 		}),
 	);
 	$("count").textContent = String(words.length);
+	const first = Math.max(0, words.indexOf(FIRST));
+	let current = first;
 	const signer = openSigner(
 		$<HTMLCanvasElement>("signer"),
-		$<HTMLCanvasElement>("bust"),
-		words,
+		$<HTMLCanvasElement>("dots"),
 		(index) => {
-			showWord(words[index] ?? "");
+			current = index;
+			const name = words[index] ?? "";
+			changeWord($("playing"), name);
+			$("signer").setAttribute("aria-label", `A drawn person signing “${name}”`);
 			for (const [i, button] of buttons.entries())
 				button.setAttribute("aria-pressed", String(i === index));
+			const list = $("words");
+			const button = buttons[index];
+			// Keeps the picked word in sight, without moving the page.
+			if (button)
+				list.scrollTo({
+					top: button.offsetTop - list.clientHeight / 2,
+					left: button.offsetLeft - list.clientWidth / 2,
+					behavior: "smooth",
+				});
 		},
+		first,
 	);
 	for (const [i, button] of buttons.entries())
-		button.addEventListener("click", () => {
-			void signer.play(i);
-			$("hero").scrollIntoView();
-		});
-});
-
-/** The word behind the hands: one line for each part, as large as the screen allows. */
-function showWord(name: string) {
-	const box = $("playing");
-	const lines = name.split(" ").map((part) => {
-		const line = document.createElement("span");
-		line.append(
-			...[...part].map((letter, i) => {
-				const box = Object.assign(document.createElement("b"), { textContent: letter });
-				box.style.setProperty("--i", String(i));
-				return box;
-			}),
-		);
-		return line;
+		button.addEventListener("click", () => void signer.play(i));
+	const go = (step: number) => void signer.play((current + step + words.length) % words.length);
+	$("before").addEventListener("click", () => go(-1));
+	$("after").addEventListener("click", () => go(1));
+	$("slow").addEventListener("click", () => {
+		const isSlow = $("slow").getAttribute("aria-pressed") !== "true";
+		$("slow").setAttribute("aria-pressed", String(isSlow));
+		signer.setSlow(isSlow);
 	});
-	box.replaceChildren(...lines);
-	$("signer").setAttribute("aria-label", `Two hands signing “${name}”`);
-	fitWord();
-}
-function fitWord() {
-	const box = $("playing");
-	const lines = [...box.children] as HTMLElement[];
-	if (lines.length === 0) return;
-	box.style.fontSize = "100px";
-	box.classList.add("measured"); // letters that are still growing would look too narrow
-	const widest = Math.max(...lines.map((line) => line.offsetWidth));
-	const { clientWidth: width, clientHeight: height } = $("hero");
-	box.style.fontSize = `${Math.min((width * 0.9 * 100) / widest, (height * 0.62) / lines.length)}px`;
-	box.classList.remove("measured");
-}
-addEventListener("resize", fitWord);
-void document.fonts.ready.then(fitWord);
+});
 
 function draw(frame: Frame) {
 	const pen = drawing.getContext("2d");
@@ -96,7 +84,7 @@ function draw(frame: Frame) {
 	pen.clearRect(0, 0, width, height);
 	pen.lineWidth = 3;
 	pen.lineCap = "round";
-	pen.strokeStyle = "#b9a2ff";
+	pen.strokeStyle = "#8fb0ff";
 	for (const hand of [0, 21]) {
 		if (!frame.seen[hand]) continue;
 		pen.beginPath();
