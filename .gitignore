@@ -24,3 +24,5 @@ public/engine/
 web/public/
 train/runs/
 eval/clips/
+# Fontshare fonts may be used but not passed on. scripts/fonts.mjs fetches them.
+public/fonts/

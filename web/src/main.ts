@@ -1,9 +1,10 @@
-import "@fontsource-variable/figtree";
 import "./style.css";
 import { openCamera, openFinder } from "./camera.ts";
+import { openDial } from "./dial.ts";
 import type { Answer, Info } from "./model.ts";
 import { openModel, useLocalEngine } from "./model.ts";
-import { changeWord, lenis, startMotion } from "./motion.ts";
+import { changeWord, fitWord, lenis, startMotion } from "./motion.ts";
+import { startNav } from "./nav.ts";
 import { normalise } from "./normalise.ts";
 import type { Frame } from "./points.ts";
 import { HANDS } from "./points.ts";
@@ -20,8 +21,13 @@ const LINKS = [
 	0, 1, 2, 3, 4, 0, 5, 6, 7, 8, 5, 9, 10, 11, 12, 9, 13, 14, 15, 16, 13, 17, 18, 19, 20, 17, 0,
 ];
 
+startNav();
 startMotion();
+const fit = fitWord($("playing"));
 const FIRST = "Hello";
+const LAST = "Thank you";
+/** The word that the visitor is asked to sign. */
+let target = FIRST;
 let stop: (() => void) | undefined;
 let run = 0;
 
@@ -30,7 +36,9 @@ async function loadInfo(): Promise<Info> {
 }
 const info = loadInfo();
 info.catch(() => {
-	$("playing").textContent = "The words could not be loaded. Please reload the page.";
+	$("count").parentElement?.replaceChildren(
+		"The words could not be loaded. Please reload the page.",
+	);
 });
 void info.then(({ words }) => {
 	const buttons = words.map((one) =>
@@ -47,22 +55,40 @@ void info.then(({ words }) => {
 	const first = Math.max(0, words.indexOf(FIRST));
 	let current = first;
 	const signer = openSigner(
-		$<HTMLCanvasElement>("signer"),
-		$<HTMLCanvasElement>("dots"),
+		[
+			{
+				canvas: $<HTMLCanvasElement>("signer"),
+				shows: "figure",
+				place: $("place"),
+				hasGrid: true,
+			},
+			{ canvas: $<HTMLCanvasElement>("coach"), shows: "figure" },
+			{ canvas: $<HTMLCanvasElement>("person"), shows: "figure" },
+			{ canvas: $<HTMLCanvasElement>("dots"), shows: "points" },
+			{
+				canvas: $<HTMLCanvasElement>("thanks"),
+				shows: "figure",
+				word: Math.max(0, words.indexOf(LAST)),
+			},
+		],
 		(index) => {
 			current = index;
-			const name = words[index] ?? "The signs could not be loaded";
+			const name = words[index] ?? "No signs";
 			changeWord($("playing"), name);
+			fit();
+			target = name;
+			$("target").textContent = name;
+			$("verdict").textContent = "";
 			$("signer").setAttribute("aria-label", `A drawn person signing “${name}”`);
 			for (const [i, button] of buttons.entries())
 				button.setAttribute("aria-pressed", String(i === index));
 			const list = $("words");
-			const button = buttons[index];
+			const item = buttons[index]?.parentElement;
 			// Keeps the picked word in sight, without moving the page.
-			if (button)
+			if (item)
 				list.scrollTo({
-					top: button.offsetTop - list.clientHeight / 2,
-					left: button.offsetLeft - list.clientWidth / 2,
+					top: item.offsetTop + (item.offsetHeight - list.clientHeight) / 2,
+					left: item.offsetLeft + (item.offsetWidth - list.clientWidth) / 2,
 					behavior: lenis ? "smooth" : "auto",
 				});
 		},
@@ -71,10 +97,15 @@ void info.then(({ words }) => {
 			$("play").textContent = isPlaying ? "Pause" : "Play";
 		},
 	);
+	const go = (step: number) => void signer.play((current + step + words.length) % words.length);
+	openDial($("words"));
 	$("play").addEventListener("click", () => signer.toggle());
+	$("show-me").addEventListener("click", () => void signer.play(current));
+	$("another").addEventListener("click", () =>
+		go(1 + Math.floor(Math.random() * (words.length - 1))),
+	);
 	for (const [i, button] of buttons.entries())
 		button.addEventListener("click", () => void signer.play(i));
-	const go = (step: number) => void signer.play((current + step + words.length) % words.length);
 	$("before").addEventListener("click", () => go(-1));
 	$("after").addEventListener("click", () => go(1));
 	$("slow").addEventListener("click", () => {
@@ -91,7 +122,7 @@ function draw(frame: Frame) {
 	pen.clearRect(0, 0, width, height);
 	pen.lineWidth = 3;
 	pen.lineCap = "round";
-	pen.strokeStyle = "#8fb0ff";
+	pen.strokeStyle = "#ffe7ae";
 	for (const hand of [0, 21]) {
 		if (!frame.seen[hand]) continue;
 		pen.beginPath();
@@ -119,6 +150,7 @@ function draw(frame: Frame) {
 function show({ word: found, top }: Answer) {
 	word.textContent = found ?? "Not sure";
 	word.classList.toggle("unsure", !found);
+	$("verdict").textContent = found === target ? "That is the word you were asked for." : "";
 	$("top").replaceChildren(
 		...top.map((guess) => {
 			const row = document.createElement("li");
@@ -213,6 +245,10 @@ function watch(
 	step();
 }
 
+const cut = $<HTMLInputElement>("cut");
+const showCut = () => cut.parentElement?.style.setProperty("--cut", `${cut.value}%`);
+cut.addEventListener("input", showCut);
+showCut();
 $<HTMLInputElement>("points").addEventListener("change", (event) => {
 	video.style.visibility = (event.target as HTMLInputElement).checked ? "hidden" : "visible";
 });

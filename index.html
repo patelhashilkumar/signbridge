@@ -5,81 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SignBridge: 50 Indian Sign Language words, in your browser</title>
 <meta name="description" content="Recognises 50 Indian Sign Language words with your camera. The video never leaves your device.">
-<meta name="theme-color" content="#cfe3ff">
+<meta name="theme-color" content="#12a06f">
 <meta property="og:title" content="SignBridge">
 <meta property="og:description" content="Recognises 50 Indian Sign Language words with your camera. The video never leaves your device.">
+<link rel="preload" href="/fonts/tanker-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/general-sans-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+<header class="top">
+	<div class="bar">
+		<a class="brand" href="#hero">SignBridge</a>
+		<nav id="menu" aria-label="Page">
+			<a href="#camera">Camera</a>
+			<a href="#sees">What it sees</a>
+			<a href="#scores">Scores</a>
+			<a href="#limits">Limits</a>
+		</nav>
+		<button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+	</div>
+</header>
 <main>
 	<section class="hero" id="hero">
-		<header class="top">
-			<a class="brand" href="/">SignBridge</a>
-			<nav aria-label="Page"><a href="#camera">Camera</a><a href="#sees">What it sees</a><a href="#scores">Scores</a><a href="https://github.com/patelhashilkumar/signbridge">GitHub</a></nav>
-		</header>
+		<canvas id="signer" role="img" aria-label="A drawn person making a sign"></canvas>
 		<div class="pitch">
 			<h1><span>Show a sign.</span> <span>Get the word.</span></h1>
 			<p><b id="count">50</b> words of Indian Sign Language, one at a time. Pick one to see it, then try it yourself.</p>
 			<a class="button" href="#camera">Try it with your camera</a>
 		</div>
-		<figure class="board">
-			<canvas id="signer" role="img" aria-label="A drawn person making a sign"></canvas>
-			<figcaption><p id="playing"></p>
-				<div class="keys"><button type="button" id="before" aria-label="The word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="play">Pause</button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="after" aria-label="The next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-			</figcaption>
-		</figure>
+		<div id="place"></div>
 		<ul id="words" aria-label="The 50 words" data-lenis-prevent></ul>
+		<p id="playing" aria-live="polite"><span></span><span></span></p>
+		<div class="keys"><button type="button" id="before" aria-label="The word before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="play">Pause</button><button type="button" id="slow" aria-pressed="false">Slow</button><button type="button" id="after" aria-label="The next word"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 	</section>
+
 	<section class="stage" id="camera" aria-label="Camera">
 		<h2>Now you try</h2>
 		<div class="picture">
-			<svg class="seat" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#8fb0ff" stroke-width="2.500" stroke-dasharray="7 6" stroke-linecap="round"><ellipse cx="160" cy="62" rx="23" ry="30"/><path d="M96 182c0-52 22-74 64-74s64 22 64 74"/><path d="M58 120c-8-22-4-42 8-48 14-6 24 10 22 30M262 120c8-22 4-42-8-48-14-6-24 10-22 30"/></g></svg>
+			<svg class="seat" viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#12a06f" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"><ellipse cx="160" cy="62" rx="23" ry="30"/><path d="M96 182c0-52 22-74 64-74s64 22 64 74"/><path d="M58 120c-8-22-4-42 8-48 14-6 24 10 22 30M262 120c8-22 4-42-8-48-14-6-24 10-22 30"/></g></svg>
 			<video id="video" playsinline muted></video>
 			<canvas id="drawing"></canvas>
-			<div class="promise"><b>Your video stays on this device.</b> The page cannot send it to any other site.</div>
+			<button class="button" id="start">Start the camera</button>
+			<p class="promise"><b>Your video stays on this device.</b> The page cannot send it to any other site.</p>
+		</div>
+		<div class="coach">
+			<canvas id="coach" role="img" aria-label="The sign to copy"></canvas>
+			<div>
+				<p>Copy this sign</p>
+				<p id="target"></p>
+				<button type="button" id="show-me">Show me again</button>
+				<button type="button" id="another">Another word</button>
+			</div>
 		</div>
 		<div class="result">
-			<p id="word" aria-live="assertive">&nbsp;</p>
-			<ol id="top" aria-label="Closest words"></ol>
 			<p id="state" role="status">Sit so that your head, shoulders and hands are in view.</p>
-			<button id="start">Start the camera</button>
-			<label class="switch"><input type="checkbox" id="points"> Show only the points, not the picture</label>
-			<p id="speed"></p>
+			<p id="word" aria-live="assertive"></p>
+			<p id="verdict" role="status"></p>
+			<ol id="top" aria-label="Closest words"></ol>
+			<div class="small"><label class="switch"><input type="checkbox" id="points"> Show only the points, not the picture</label>
+			<p id="speed"></p></div>
 		</div>
-		<div class="so-far"><h2>Words so far</h2><ul id="history"></ul></div>
+		<div class="so-far"><h3>Words so far</h3><ul id="history"></ul></div>
 	</section>
+
 	<section class="sees" id="sees">
-		<div data-rise>
+		<div class="compare">
+			<canvas id="dots" role="img" aria-label="The same sign as 54 points"></canvas>
+			<div class="over"><canvas id="person" role="img" aria-label="The sign as a drawing"></canvas></div>
+			<i class="divider" aria-hidden="true"></i>
+			<input type="range" id="cut" min="0" max="100" value="50" aria-label="Show more of the person or more of the points">
+		</div>
+		<div class="text">
 			<h2>It sees 54 points, not your picture</h2>
 			<p>Your browser finds the joints of your hands and arms, and throws the picture away. Only the points go to a small model, which also runs on your device.</p>
-			<p>This is word recognition, not translation: the language has its own grammar.</p>
+			<p>Drag the line to compare the two.</p>
 		</div>
-		<figure><canvas id="dots" role="img" aria-label="The same sign as 54 points"></canvas><figcaption>The sign at the top, as the model gets it</figcaption></figure>
 	</section>
+
 	<section class="scores" id="scores">
-		<div class="intro" data-rise>
+		<div class="lead">
 			<h2>98% looks finished. It is not.</h2>
 			<p>A test is easy when the same people, in the same clothes, were also in the training.</p>
 		</div>
-		<dl class="bars">
-			<div><dt>People and clothes it has met</dt><dd>98%</dd><i style="--v:98%"></i></div>
-			<div><dt>Recording sessions it has never seen</dt><dd>84%</dd><i style="--v:84%"></i></div>
-			<div class="open"><dt>New people</dt><dd>Not tested yet</dd><i style="--v:100%"></i></div>
+		<dl class="towers">
+			<div style="--v:98"><dt>People and clothes it has met</dt><dd><i></i><b>98%</b></dd></div>
+			<div class="true" style="--v:84"><dt>Recording sessions it has never seen</dt><dd><i></i><b>84%</b></dd></div>
+			<div class="open" style="--v:84"><dt>New people</dt><dd><i></i><b>Not tested yet</b></dd></div>
 		</dl>
-		<p class="wrong"><b>54%</b> of signs that are not among the 50 are still shown as a word. They should give “Not sure”.</p>
+	</section>
+
+	<section class="limits" id="limits">
+		<h2>What it cannot do yet</h2>
+		<ul>
+			<li><h3>Say “I don’t know” reliably</h3><p>54% of signs that are not among the 50 are still shown as a word. They should give “Not sure”.</p></li>
+			<li><h3>Translate</h3><p>It recognises single words. The language has its own grammar, and a list of words is not a conversation.</p></li>
+			<li><h3>Tell close signs apart every time</h3><p>“Good morning” is sometimes taken for “Good”, and “White” for “I”.</p></li>
+			<li><h3>Work the same for everyone</h3><p>Left-handed signers, dim light and two people in view have not been tested.</p></li>
+		</ul>
 	</section>
 </main>
 <footer>
-	<p>Learned from <a href="https://zenodo.org/records/4010759">INCLUDE</a> by AI4Bharat (Sridhar and others, 2020), CC BY 4.0. The replays are made from its videos. Points found with Google MediaPipe. <a href="https://github.com/patelhashilkumar/signbridge">Source code and results</a></p>
-	<nav class="more" aria-label="More projects">
-		<span>More projects</span>
-		<a href="https://fundfacts.your-people.workers.dev">FundFacts</a>
-		<a href="https://modelgate.your-people.workers.dev">ModelGate</a>
-		<a href="https://ordertuner.your-people.workers.dev">OrderTuner</a>
-		<a href="https://bolseva.your-people.workers.dev">BolSeva</a>
-		<a href="https://demandops.your-people.workers.dev">DemandOps</a>
-		<a href="https://injectlab.your-people.workers.dev">InjectLab</a>
-	</nav>
+	<div class="foot">
+		<nav aria-label="This project"><h2>SignBridge</h2><a href="https://github.com/patelhashilkumar/signbridge">Code and results</a><a href="/licenses.txt">Licences</a></nav>
+		<nav aria-label="More projects"><h2>More projects</h2>
+			<a href="https://fundfacts.your-people.workers.dev">FundFacts</a>
+			<a href="https://modelgate.your-people.workers.dev">ModelGate</a>
+			<a href="https://ordertuner.your-people.workers.dev">OrderTuner</a>
+			<a href="https://bolseva.your-people.workers.dev">BolSeva</a>
+			<a href="https://demandops.your-people.workers.dev">DemandOps</a>
+			<a href="https://injectlab.your-people.workers.dev">InjectLab</a>
+		</nav>
+		<p>Learned from <a href="https://zenodo.org/records/4010759">INCLUDE</a> by AI4Bharat (Sridhar and others, 2020), CC BY 4.0. The signs are replayed from its videos. Points found with Google MediaPipe.</p>
+	</div>
+	<canvas id="thanks" role="img" aria-label="A drawn person signing “Thank you”"></canvas>
+	<p class="name" aria-hidden="true">SignBridge</p>
 </footer>
 <script type="module" src="/web/src/main.ts"></script>
 </body>

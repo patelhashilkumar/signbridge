@@ -118,3 +118,60 @@ test("with less motion, a sign plays only when it is asked for", async ({ page }
 	await expect(play).toHaveText("Pause");
 	await expect(play).toHaveText("Play", { timeout: 8000 });
 });
+
+test("the word stands on both sides of the signer, and can still be read as one word", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto("/");
+	const word = page.locator("#playing");
+	await page.getByRole("button", { name: "Good Morning", exact: true }).click();
+	await expect(word).toHaveText("Good Morning");
+	await expect(word.locator("span")).toHaveText(["Good ", "Morning"]);
+	await page.getByRole("button", { name: "Bird", exact: true }).click();
+	await expect(word).toHaveText("Bird");
+	const isInside = () =>
+		word.evaluate((box) => {
+			const { left, right } = box.getBoundingClientRect();
+			return [...box.children].every((part) => {
+				const at = part.getBoundingClientRect();
+				return at.width > 0 && at.left > left - 12 && at.right < right + 12;
+			});
+		});
+	await expect.poll(isInside).toBe(true);
+});
+
+test("the camera section asks for a sign, and can ask for another", async ({ page }) => {
+	await page.goto("/");
+	const target = page.locator("#target");
+	await expect(target).toHaveText("Hello", { timeout: 15_000 });
+	await page.getByRole("button", { name: "Another word" }).click();
+	await expect(target).not.toHaveText("Hello");
+	await expect(target).not.toBeEmpty();
+});
+
+test("the picture and the points can be compared with the keyboard", async ({ page }) => {
+	await page.goto("/");
+	const line = page.getByRole("slider");
+	await line.focus();
+	await page.keyboard.press("End");
+	await expect(page.locator(".compare")).toHaveAttribute("style", /100%/);
+});
+
+test("the picked word stays in the middle of the list", async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto("/");
+	await expect(page.locator("#playing")).toHaveText("Hello", { timeout: 15_000 });
+	for (const name of ["Thank you", "I", "Window"]) {
+		const word = page.getByRole("button", { name, exact: true });
+		await word.click();
+		const away = () =>
+			word.evaluate((button) => {
+				const list = document.querySelector("#words")?.getBoundingClientRect();
+				const at = button.getBoundingClientRect();
+				return list ? Math.abs(at.top + at.height / 2 - list.top - list.height / 2) : 999;
+			});
+		await page.waitForTimeout(900);
+		expect(await away()).toBeLessThan(30);
+	}
+});
