@@ -187,6 +187,10 @@ footer {
 		background 0.25s,
 		color 0.25s;
 }
+/* each part reaches a little under the next, so that no line shows between them */
+.bar a:not(.brand, [aria-current], [aria-current] + a) {
+	margin-left: -1px;
+}
 .bar .brand {
 	padding-left: 1.6rem;
 	border-radius: 99rem 0 0 99rem;
@@ -252,7 +256,7 @@ footer {
 	isolation: isolate;
 	display: grid;
 	grid-template:
-		"word word word" clamp(13rem, 42svh, 27rem)
+		"word word word" clamp(11rem, 37svh, 27rem)
 		"pitch . words" minmax(0, 1fr)
 		"pitch . keys" auto
 		/ minmax(0, 1fr) clamp(20rem, 34vw, 33rem) minmax(0, 1fr);
@@ -273,7 +277,7 @@ footer {
 }
 #place {
 	position: absolute;
-	inset: 5.6rem 0 -1rem;
+	inset: 5.6rem 25% -1rem;
 }
 #playing {
 	grid-area: word;

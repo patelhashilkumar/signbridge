@@ -54,6 +54,8 @@ void info.then(({ words }) => {
 	$("count").textContent = String(words.length);
 	const first = Math.max(0, words.indexOf(FIRST));
 	let current = first;
+	/** The list starts at the first word, and only moves smoothly after that. */
+	let isShown = false;
 	const signer = openSigner(
 		[
 			{
@@ -89,8 +91,9 @@ void info.then(({ words }) => {
 				list.scrollTo({
 					top: item.offsetTop + (item.offsetHeight - list.clientHeight) / 2,
 					left: item.offsetLeft + (item.offsetWidth - list.clientWidth) / 2,
-					behavior: lenis ? "smooth" : "auto",
+					behavior: lenis && isShown ? "smooth" : "auto",
 				});
+			isShown = true;
 		},
 		first,
 		(isPlaying) => {
